@@ -1,0 +1,35 @@
+transparencia2.coatepecmunicipio.gob.mx {
+    encode gzip
+
+    # API
+    handle_path /api/* {
+        reverse_proxy api:3000
+    }
+
+    # STORAGE (MinIO)
+    handle /storage/* {
+        uri strip_prefix /storage
+        reverse_proxy muni_storage:9000 {
+            # Esto ayuda a que el navegador entienda qué está recibiendo
+            header_up Host {host}
+        }
+        # Forzar que el navegador lo vea como una descarga si es necesario
+        header ?Content-Disposition "attachment"
+    }
+
+    # FRONTEND
+    handle {
+        reverse_proxy web:80
+    }
+
+    header {
+        Strict-Transport-Security "max-age=31536000;"
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer-when-downgrade
+    }
+
+    log {
+        output file /var/log/caddy/access.log
+    }
+}

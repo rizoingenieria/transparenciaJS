@@ -1,0 +1,2717 @@
+@if (!userService.isLoggedIn()) {
+<div class="min-h-screen flex flex-col">
+  <header
+    class="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-dark-900 text-white selection:bg-primary-500 selection:text-white">
+    <div class="absolute inset-0 z-0 opacity-20"
+      style="background-image: radial-gradient(#666666 1px, transparent 1px); background-size: 32px 32px;">
+    </div>
+    <div
+      class="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary-600/30 rounded-full blur-[120px] mix-blend-screen animate-pulse-soft">
+    </div>
+    <div
+      class="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent-600/20 rounded-full blur-[100px] mix-blend-screen animate-pulse-soft"
+      style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-dark-900 to-transparent z-10"></div>
+    <div class="relative z-20 max-w-5xl mx-auto px-6 text-center">
+      <div
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xs mb-8 animate-fade-in">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-success"></span>
+        </span>
+        <span class="text-xs font-mono tracking-wider uppercase text-dark-300">Gobierno Abierto &middot;
+          2026-2029</span>
+      </div>
+      <div class="animate-slide-up">
+        <div class="relative w-24 h-24 mx-auto mb-6 drop-shadow-2xl filter">
+          <div class="absolute inset-0 bg-primary-500 blur-xl opacity-40 rounded-full"></div>
+          <img src="/assets/images/escudo_sm.png" alt="Escudo Municipal"
+            class="relative w-full h-full object-contain transform hover:scale-105 transition-transform duration-500">
+        </div>
+        <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 leading-[1.1]">
+          Transparencia<br>
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-primary-200 via-primary-400 to-accent-300 drop-shadow-sm">
+            Coatepec, Veracruz
+          </span>
+        </h1>
+        <p class="text-lg md:text-xl text-dark-300 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+          Garantizamos el <span class="text-white font-medium">acceso público</span> a la información gubernamental con
+          claridad, eficiencia y rendición de cuentas.
+        </p>
+        <p class="mb-8">Si no encuentra la información que busca, puede hacer su pregunta en la <a
+            href="https://www.plataformadetransparencia.org.mx/Inicio" target="_blank" rel="noopener noreferrer"
+            class="text-primary-400 hover:text-primary-300 underline">Plataforma Nacional de Transparencia</a>, o
+          contactar directamente con el municipio creando una Cuenta Ciudadana.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 animate-slide-up"
+        style="animation-delay: 0.2s;">
+        <button (click)="showLoginModal = true"
+          class="group relative px-8 py-4 rounded-2xl bg-gradient-to-br from-primary-600 to-primary-700 text-white font-semibold shadow-glow-primary hover:shadow-lg hover:shadow-primary-600/40 transition-all duration-300 transform hover:-translate-y-1 w-full sm:w-auto">
+          <div class="absolute inset-0 bg-white/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity">
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            <span>Ingresar</span>
+          </div>
+        </button>
+        <button (click)="showRegisterModal = true; citizenRegisterForm.reset(); registrationSuccess = false"
+          class="group px-8 py-4 rounded-2xl bg-dark-800/50 border border-white/10 text-white font-medium backdrop-blur-sm hover:bg-dark-800 hover:border-primary-500/50 transition-all duration-300 w-full sm:w-auto">
+          <div class="flex items-center justify-center gap-3">
+            <span>Crear Cuenta</span>
+            <svg class="w-4 h-4 text-dark-400 group-hover:text-primary-300 transition-colors" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </div>
+        </button>
+      </div>
+      <div
+        class="mt-16 pt-8 border-t border-white/5 grid grid-cols-2 md:grid-cols-3 gap-8 max-w-3xl mx-auto animate-fade-in mb-8"
+        style="animation-delay: 0.4s;">
+        <div>
+          <p class="font-display text-3xl font-bold text-white mb-1">{{ explorerTotalDocs() | number }}</p>
+          <p class="text-xs uppercase tracking-widest text-dark-400">Documentos Públicos (en proceso de carga histórica)</p>
+        </div>
+        <div>
+          <p class="font-display text-3xl font-bold text-white mb-1">24/7</p>
+          <p class="text-xs uppercase tracking-widest text-dark-400">Disponibilidad</p>
+        </div>
+        <div class="hidden md:block">
+          <p class="font-display text-3xl font-bold text-white mb-1">100%</p>
+          <p class="text-xs uppercase tracking-widest text-dark-400">Digital</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPLORADOR PÚBLICO DE TRANSPARENCIA -->
+  <div class="max-w-5xl mx-auto">
+
+    <!-- Header + Controles -->
+    <div class="card-tw p-5 my-4">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-lg font-bold text-dark-800">Buscador de Información Pública</h2>
+          <p class="text-xs text-base-800 mt-0.5">Consulta las obligaciones de transparencia por capítulo, fracción y periodo</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input type="text" [(ngModel)]="explorerSearch" placeholder="Buscar fracción..."
+            class="input-tw text-sm flex-1 sm:w-52">
+          <select [value]="selectedExplorerYear()" (change)="onExplorerYearChange($any($event.target).value)"
+            class="input-tw text-sm w-24">
+            @for (y of explorerYears(); track y) {
+              <option [value]="y">{{ y }}</option>
+            }
+          </select>
+        </div>
+      </div>
+    </div>
+
+    @if (explorerLoading()) {
+      <div class="flex justify-center py-16">
+        <div class="w-8 h-8 border-3 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
+      </div>
+    } @else if (filteredExplorerData().length === 0) {
+      <div class="text-center py-16">
+        <span class="text-4xl block mb-3">📭</span>
+        <p class="text-base-800 text-sm">No se encontró información disponible</p>
+      </div>
+    } @else {
+      <div class="space-y-3">
+        @for (chapter of filteredExplorerData(); track chapter.chapter.id) {
+
+          <!-- CAPÍTULO -->
+          <div class="rounded-2xl border transition-all duration-300"
+            [class]="expandedChapterId() === chapter.chapter.id
+              ? 'border-primary-200 bg-white shadow-md'
+              : 'border-base-200 bg-white hover:border-primary-100 hover:shadow-sm'">
+
+            <button (click)="toggleChapter(chapter.chapter.id)"
+              class="w-full flex items-center gap-4 p-4 sm:p-5 text-left rounded-2xl transition-colors">
+              <div class="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center"
+                [class]="expandedChapterId() === chapter.chapter.id
+                  ? 'bg-primary-100 text-primary-600'
+                  : 'bg-base-100 text-base-500'">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-md font-bold text-red-900">{{ chapter.chapter.name }}</h3>
+                <p class="text-xs text-base-600 mt-0.5">{{ chapter.fractions.length }} fraccion{{ chapter.fractions.length !== 1 ? 'es' : '' }}</p>
+              </div>
+              <svg class="w-5 h-5 text-base-400 transition-transform duration-300 shrink-0"
+                [class.rotate-180]="expandedChapterId() === chapter.chapter.id"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+
+            <!-- FRACCIONES -->
+            @if (expandedChapterId() === chapter.chapter.id) {
+              <div class="px-4 sm:px-5 pb-4 sm:pb-5 animate-fade-in">
+                <div class="border-t border-base-100 pt-4 space-y-2">
+                  @for (item of chapter.fractions; track item.fraction.id) {
+
+                    <div class="rounded-xl border transition-all duration-200"
+                      [class]="expandedExplorerFractionId() === item.fraction.id
+                        ? 'border-primary-200 bg-primary-50/30'
+                        : 'border-base-100 bg-base-50/50 hover:border-primary-100'">
+
+                      <button (click)="toggleExplorerFraction(item.fraction.id)"
+                        class="w-full flex items-center gap-3 px-4 py-3 text-left">
+                        <div class="shrink-0 w-8 h-8 rounded-lg flex items-center justify-center"
+                          [class]="expandedExplorerFractionId() === item.fraction.id
+                            ? 'bg-primary-100 text-primary-600'
+                            : 'bg-base-100 text-base-500'">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+                          </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                          <span class="text-sm font-semibold text-dark-700 block truncate">{{ item.fraction.name }}</span>
+                          <span class="text-[10px] text-base-400 uppercase tracking-wider">{{ item.periodicity }}</span>
+                        </div>
+                        <svg class="w-4 h-4 text-base-400 transition-transform duration-200 shrink-0"
+                          [class.rotate-180]="expandedExplorerFractionId() === item.fraction.id"
+                          fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                      </button>
+
+                      <!-- PERIODOS POR AÑO -->
+                      @if (expandedExplorerFractionId() === item.fraction.id) {
+                        <div class="px-4 pb-4 animate-fade-in">
+                          <div class="space-y-3">
+                            @for (yearKey of Object.keys(item.years); track yearKey) {
+                              <div class="bg-white rounded-lg border border-base-100 p-3">
+                                <div class="flex items-center gap-2 mb-2">
+                                  <span class="text-xs font-bold text-dark-600">{{ yearKey }}</span>
+                                  <div class="flex-1 h-px bg-base-100"></div>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                  @for (slotKey of Object.keys(item.years[yearKey]); track slotKey) {
+                                    <button
+                                      class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all"
+                                      [class]="getSlotClass(item.years[yearKey][slotKey])"
+                                      [title]="item.years[yearKey][slotKey].available ? 'Click para descargar' : 'No disponible'"
+                                      (click)="openExplorerDoc(item.years[yearKey][slotKey])">
+                                      {{ slotKey }}
+                                      @if (item.years[yearKey][slotKey].available) {
+                                        <svg class="w-3 h-3 inline ml-0.5 -mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                      }
+                                    </button>
+                                  }
+                                </div>
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Leyenda -->
+      <div class="flex items-center justify-center gap-6 mt-6 text-xs text-base-400 mb-4">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-green-500"></span>
+          Disponible
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-base-500"></span>
+          Pendiente
+        </div>
+      </div>
+    }
+  </div>
+
+  <footer class="bg-gradient-to-br from-dark-600 to-dark-500 text-white">
+    <div class="max-w-5xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <img src="/assets/images/escudo_sm.png" alt="Escudo" class="w-10 h-10 bg-white/10 rounded-lg p-1">
+          <h4 class="font-display font-bold text-base"><a href="https://coatepecmunicipio.gob.mx"
+              class="hover:text-white transition-colors" target="_blank">Portal Municipal</a></h4>
+        </div>
+        <p class="text-sm text-white/60 leading-relaxed">Acceso a la información pública gubernamental</p>
+      </div>
+      <div>
+        <h5 class="font-semibold text-sm uppercase tracking-wider text-white/80 mb-3">Enlaces</h5>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li><a href="#" class="hover:text-white transition-colors">Aviso de Privacidad</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Términos y Condiciones</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-semibold text-sm uppercase tracking-wider text-white/80 mb-3">Información</h5>
+        <ul class="space-y-2 text-sm text-white/50">
+          <li>transparencia&#64;coatepecmunicipio.gob.mx</li>
+          <li>Palacio Municipal, Frente al Parque Hidalgo</li>
+          <li>Coatepec, Veracruz</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-xs text-white/30">
+      © {{ currentYear }} Plataforma de Transparencia. Powered by Pixel Technologies. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  @if (showLoginModal) {
+  <div class="modal-overlay-tw" (click)="showLoginModal = false">
+    <div class="modal-content-tw max-w-sm" (click)="$event.stopPropagation()">
+      <div class="bg-gradient-to-br from-dark-500 to-primary-700 px-6 py-8 text-center text-white rounded-t-3xl">
+        <svg class="w-12 h-12 mx-auto mb-3 opacity-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <h3 class="font-display text-xl font-bold">Acceso al Sistema</h3>
+        <p class="text-sm text-white/60 mt-1">Ingresa tus credenciales</p>
+      </div>
+      <div class="p-6">
+        <form (ngSubmit)="doLogin(loginEmail, loginPassword); showLoginModal = false">
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Correo Electrónico</label>
+            <input type="email" placeholder="correo@ejemplo.com" class="input-tw" [(ngModel)]="loginEmail" name="email"
+              required>
+          </div>
+          <div class="mb-6">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Contraseña</label>
+            <input type="password" placeholder="••••••••" class="input-tw" [(ngModel)]="loginPassword" name="password"
+              required>
+          </div>
+          <button type="submit" class="btn-primary-tw w-full text-base py-3">
+            Ingresar
+          </button>
+          <div class="g-recaptcha" data-sitekey="6LczaW8sAAAAAI07vaIJRaFclYL9C6urRo4cYYPJ"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (showRegisterModal) {
+  <div class="modal-overlay-tw" (click)="showRegisterModal = false">
+    <div class="modal-content-tw max-w-lg" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-base-100">
+        <h3 class="font-display text-lg font-bold text-dark-500">Solicitante de información</h3>
+        <button class="btn-icon-tw hover:bg-base-100 text-base-400" (click)="showRegisterModal = false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      @if (registrationSuccess) {
+      <div class="p-10 text-center">
+        <span class="text-6xl block mb-4 animate-success-pulse">✅</span>
+        <h4 class="text-xl font-bold text-green-600 mb-2">¡Registro Exitoso!</h4>
+        <p class="text-base-500">Tu cuenta ha sido creada. Ya puedes iniciar sesión.</p>
+      </div>
+      } @else {
+      <div class="p-6 max-h-[70vh] overflow-y-auto scrollbar-thin">
+        <form [formGroup]="citizenRegisterForm" (ngSubmit)="onRegisterSubmit()">
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Correo Electrónico *</label>
+            <input type="email" formControlName="email" placeholder="correo@ejemplo.com" class="input-tw"
+              [class.input-error-tw]="citizenRegisterForm.get('email')?.invalid && citizenRegisterForm.get('email')?.touched">
+            @if (citizenRegisterForm.get('email')?.invalid && citizenRegisterForm.get('email')?.touched) {
+            <small class="text-danger text-xs mt-1 block">Ingresa un correo electrónico válido</small>
+            }
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Contraseña *</label>
+            <input type="password" formControlName="password" placeholder="Mínimo 8 caracteres" class="input-tw"
+              [class.input-error-tw]="citizenRegisterForm.get('password')?.hasError('strongPassword') && citizenRegisterForm.get('password')?.touched">
+            @if (citizenRegisterForm.get('password')?.hasError('strongPassword') &&
+            citizenRegisterForm.get('password')?.touched) {
+            <div class="mt-2 p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg">
+              <small class="font-semibold text-yellow-800 block mb-1">Requisitos:</small>
+              <ul class="space-y-0.5">
+                @for (err of getPasswordErrors(); track err) {
+                <li class="text-xs text-yellow-700">• {{ err }}</li>
+                }
+              </ul>
+            </div>
+            }
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Confirmar Contraseña *</label>
+            <input type="password" formControlName="passwordConfirmation" placeholder="Repite tu contraseña"
+              class="input-tw" [class.input-error-tw]="passwordsDontMatch()">
+            @if (passwordsDontMatch()) {
+            <small class="text-danger text-xs mt-1 block">Las contraseñas no coinciden</small>
+            }
+          </div>
+
+          <button type="submit" class="btn-primary-tw w-full py-3"
+            [disabled]="citizenRegisterForm.invalid || isRegistering">
+            @if (isRegistering) {
+            <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+            Registrando...
+            } @else {
+            Crear Cuenta
+            }
+          </button>
+          <div class="g-recaptcha" data-sitekey="6LczaW8sAAAAAI07vaIJRaFclYL9C6urRo4cYYPJ"></div>
+        </form>
+      </div>
+      }
+    </div>
+  </div>
+  }
+  <!-- CHATBOT FLOTANTE (visible solo para usuarios no autenticados)
+  @if (!currentUserRole) {
+  -->
+  <!-- CHATBOT FLOTANTE (desactivado temporalmente) -->
+  @if (false && !currentUserRole) {
+  <!-- Burbuja -->
+  <button (click)="toggleChat()"
+    class="fixed bottom-6 right-6 z-50 w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-700 rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center group"
+    aria-label="Abrir asistente de transparencia">
+    @if (!chatOpen) {
+    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+        d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+    } @else {
+    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+    }
+  </button>
+
+  <!-- Panel de Chat -->
+  @if (chatOpen) {
+  <div
+    class="fixed bottom-24 right-6 z-50 w-[380px] max-h-[520px] bg-white rounded-3xl shadow-2xl border border-base-100 flex flex-col overflow-hidden animate-slide-up">
+
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-primary-600 to-dark-500 px-5 py-4 text-white flex items-center gap-3">
+
+      <div>
+        <h4 class="font-display font-bold text-sm">Consulta información pública</h4>        
+      </div>
+    </div>
+
+    <!-- Mensajes -->
+    <div class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-base-50/50" style="max-height: 320px;" #chatContainer>
+      @for (msg of chatMessages(); track $index) {
+      @if (msg.role === 'bot') {
+      <div class="flex gap-2 items-start">
+        <div class="w-11 h-11 bg-gray/20 rounded-xl flex items-center justify-center">
+          <img src="assets/images/cofito.png" class="w-11 h-11 object-contain" alt="Avatar de Cofito">
+        </div>
+        <div class="max-w-[85%]">
+          <div
+            class="bg-white rounded-2xl rounded-tl-md px-3.5 py-2.5 text-sm text-dark-600 shadow-sm border border-base-100">
+            {{ msg.text }}
+          </div>
+
+          <!-- Tags usados -->
+          @if (msg.tags && msg.tags.length > 0) {
+          <div class="flex flex-wrap gap-1 mt-1.5 px-1">
+            @for (tag of msg.tags; track tag) {
+            <span class="text-[10px] bg-primary-50 text-primary-600 px-2 py-0.5 rounded-full font-medium">{{ tag
+              }}</span>
+            }
+          </div>
+          }
+
+          <!-- Resultados -->
+          @if (msg.results && msg.results.length > 0) {
+            <div class="mt-3 space-y-3">
+              @for (doc of msg.results; track doc.id) {
+                <div
+                  class="bg-white rounded-xl border border-base-100 p-3 shadow-sm hover:shadow-md transition-all cursor-pointer group relative overflow-hidden"
+                  (click)="openChatDocument(doc.fileUrl)">
+                  
+                  <div class="absolute left-0 top-0 h-full w-1 rounded-l-xl" 
+                      [style.backgroundColor]="doc.matchScore > 0.7 ? '#22c55e' : doc.matchScore > 0.5 ? '#eab308' : '#f97316'">
+                  </div>
+
+                  <div class="ml-2">
+                    <!-- Título del documento -->
+                    <p class="text-[12px] font-bold text-dark-800 group-hover:text-primary-600 transition-colors leading-snug mb-1.5">
+                      {{ doc.title }}
+                    </p>
+                    
+                    <!-- Fracción -->
+                    <span class="text-[9px] font-bold text-primary-600 bg-primary-50 px-1.5 py-0.5 rounded border border-primary-100">
+                      {{ doc.fraction }}
+                    </span>
+
+                    <!-- Periodo y coincidencia -->
+                    <div class="flex items-center justify-between mt-2 pt-2 border-t border-gray-50">
+                      <div class="flex items-center gap-2">
+                        @if (doc.period) {
+                        <span class="text-[10px] bg-base-100 text-base-600 px-1.5 py-0.5 rounded font-medium">
+                          📅 {{ doc.period }}
+                        </span>
+                        }
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+                          [style.backgroundColor]="doc.matchScore > 0.7 ? '#dcfce7' : doc.matchScore > 0.5 ? '#fef9c3' : '#ffedd5'"
+                          [style.color]="doc.matchScore > 0.7 ? '#16a34a' : doc.matchScore > 0.5 ? '#ca8a04' : '#ea580c'">
+                          {{ (doc.matchScore * 100).toFixed(0) }}% coincidencia
+                        </span>
+                      </div>
+
+                      <div class="flex items-center gap-1.5 text-primary-500 group-hover:translate-x-0.5 transition-transform">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                d="M4 16v1a2 2 0 002 2h12a2 2 0 002-2v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span class="text-[10px] font-bold">Descargar</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+            }
+        </div>
+      </div>
+      } @else {
+      <div class="flex justify-end">
+        <div
+          class="max-w-[80%] bg-gradient-to-br from-primary-500 to-primary-600 text-white rounded-2xl rounded-tr-md px-3.5 py-2.5 text-sm shadow-sm">
+          {{ msg.text }}
+        </div>
+      </div>
+      }
+      }
+
+      <!-- Loading -->
+      @if (chatLoading()) {
+      <div class="flex gap-2 items-start">
+        <div class="w-7 h-7 rounded-full bg-primary-100 flex items-center justify-center flex-shrink-0">
+          <svg class="w-3.5 h-3.5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        <div class="bg-white rounded-2xl rounded-tl-md px-4 py-3 shadow-sm border border-base-100">
+          <div class="flex items-center gap-1.5">
+            <div class="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+            <div class="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+            <div class="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Sugerencias -->
+    @if (chatMessages().length <= 1) { <div class="px-4 py-2 border-t border-base-100 bg-white">
+      <p class="text-[10px] text-base-400 mb-1.5 font-medium">Sugerencias:</p>
+      <div class="flex flex-wrap gap-1.5">
+        @for (s of chatSuggestions; track s) {
+        <button (click)="sendSuggestion(s)"
+          class="text-xs bg-primary-50 hover:bg-primary-100 text-primary-600 px-3 py-1.5 rounded-full font-medium transition-colors">
+          {{ s }}
+        </button>
+        }
+      </div>
+  </div>
+  }
+
+  <!-- Input -->
+  <div class="px-4 py-3 border-t border-base-100 bg-white flex gap-2 items-center">
+    <input type="text" [(ngModel)]="chatInput" (keydown.enter)="sendChat()" placeholder="Escribe tu consulta..."
+      class="flex-1 text-sm bg-base-50 border border-base-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary-300 focus:border-primary-300 transition-all"
+      [disabled]="chatLoading()">
+    <button (click)="sendChat()" [disabled]="chatLoading() || !chatInput.trim()"
+      class="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center text-white hover:shadow-lg disabled:opacity-40 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+      </svg>
+    </button>
+  </div>
+</div>
+}
+}
+</div>
+
+} @else if (currentUserRole === 'ADMIN' || currentUserRole === 'OFFICIAL') {
+<div class="min-h-screen bg-gradient-to-br from-base-50 via-primary-50/20 to-base-50">
+  <header class="bg-gradient-to-r from-dark-500 to-dark-600 text-white px-8 py-5 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+        </div>
+        <h1 class="font-display text-xl font-bold tracking-tight">Panel de Administración</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="bg-white/10 px-4 py-2 rounded-full text-sm font-medium">
+          <svg class="w-4 h-4 inline -mt-0.5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          {{ currentUserRole === 'ADMIN' ? 'Administrador' : 'Funcionario' }}
+        </span>
+          <button (click)="toggleAi()"
+            class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all"
+            [class]="aiEnabled() ? 'bg-green-500/20 text-green-300 hover:bg-green-500/30' : 'bg-red-500/20 text-red-300 hover:bg-red-500/30'">
+            {{ aiEnabled() ? '🤖 IA Activa' : '⏸️ IA Pausada' }}
+          </button>
+          @if (activePeriodLabel()) {
+            <span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+              📅 {{ activePeriodLabel() }}
+            </span>
+          }
+        <button class="btn-outline-light-tw btn-sm-tw" (click)="userService.logout()">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="px-8 pt-6 max-w-7xl mx-auto">
+    <div class="card-tw inline-flex p-1.5 gap-1">
+      <button class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200" [class]="adminTab() === 'dashboard'
+            ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-glow-primary'
+            : 'text-base-500 hover:text-primary-600 hover:bg-primary-50'" (click)="adminTab.set('dashboard')">
+        <svg class="w-4 h-4 inline -mt-0.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        Dashboard
+      </button>
+      <button class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200" [class]="adminTab() === 'users'
+            ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-glow-primary'
+            : 'text-base-500 hover:text-primary-600 hover:bg-primary-50'" (click)="adminTab.set('users'); loadUsers()">
+        <svg class="w-4 h-4 inline -mt-0.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+        Usuarios
+      </button>
+      @if (currentUserRole === 'ADMIN') {
+      <button class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200" [class]="adminTab() === 'profiles'
+              ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-glow-primary'
+              : 'text-base-500 hover:text-primary-600 hover:bg-primary-50'"
+        (click)="adminTab.set('profiles'); loadProfiles()">
+        <svg class="w-4 h-4 inline -mt-0.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+        </svg>
+        Fracciones
+      </button>
+      <button class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 relative" [class]="adminTab() === 'requests'
+              ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-glow-primary'
+              : 'text-base-500 hover:text-primary-600 hover:bg-primary-50'"
+        (click)="adminTab.set('requests'); loadObligatedRequests()">
+        <svg class="w-4 h-4 inline -mt-0.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-2m-4-1v8m0 0l3-3m-3 3L9 8" />
+        </svg>
+        Solicitudes
+        @if (pendingRequestsCount() > 0) {
+        <span
+          class="absolute -top-1 -right-1 w-5 h-5 bg-danger text-white text-[10px] font-bold rounded-full flex items-center justify-center">{{
+          pendingRequestsCount() }}</span>
+        }
+      </button>
+      <button class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200" [class]="adminTab() === 'reports'
+              ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-glow-primary'
+              : 'text-base-500 hover:text-primary-600 hover:bg-primary-50'"
+        (click)="adminTab.set('reports'); loadComplianceReport()">
+        <svg class="w-4 h-4 inline -mt-0.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        Reportes
+      </button>
+      <button class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200" [class]="adminTab() === 'audit'
+              ? 'bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-glow-primary'
+              : 'text-base-500 hover:text-primary-600 hover:bg-primary-50'"
+        (click)="adminTab.set('audit'); loadAuditLogs()">
+        <svg class="w-4 h-4 inline -mt-0.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        Bitácora
+      </button>
+      }
+    </div>
+  </nav>
+
+  <main class="px-8 py-6 max-w-7xl mx-auto">
+    @if (adminTab() === 'dashboard') {
+    <div class="card-tw p-6 animate-fade-in">
+      <div class="flex items-center gap-3 mb-6 pb-4 border-b border-base-100">
+        <h3 class="font-display text-lg font-bold text-dark-500">Dashboard de Cumplimiento</h3>
+      </div>
+
+      @if (complianceStats()) {
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+        <div class="flex items-center gap-4 p-5 rounded-2xl bg-blue-50/50 border border-blue-100">
+          <div class="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-2xl">👥</div>
+          <div>
+            <span class="block text-3xl font-extrabold text-dark-500">{{ complianceStats()?.totalUsers }}</span>
+            <span class="text-xs text-base-500 font-medium">Total Áreas Administrativas</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-5 rounded-2xl bg-green-50/50 border border-green-100">
+          <div class="w-14 h-14 rounded-2xl bg-green-100 flex items-center justify-center text-2xl">✅</div>
+          <div>
+            <span class="block text-3xl font-extrabold text-dark-500">{{ complianceStats()?.compliancePercent }}%</span>
+            <span class="text-xs text-base-500 font-medium">Cumplimiento</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-5 rounded-2xl bg-accent-50/50 border border-accent-100">
+          <div class="w-14 h-14 rounded-2xl bg-accent-100 flex items-center justify-center text-2xl">⚠️</div>
+          <div>
+            <span class="block text-3xl font-extrabold text-dark-500">{{ complianceStats()?.nonCompliancePercent
+              }}%</span>
+            <span class="text-xs text-base-500 font-medium">Incompletos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <button class="p-4 rounded-xl text-center transition-all duration-200 cursor-pointer"
+          [class]="dashboardView === 'verified' ? 'bg-green-50 ring-2 ring-green-300' : 'bg-base-50 hover:bg-green-50/50'"
+          (click)="dashboardView = 'verified'">
+          <span class="block text-2xl font-bold text-green-600">{{ complianceStats()?.fullyVerified }}</span>
+          <span class="text-xs text-base-500">100% Validados</span>
+        </button>
+
+        <button class="p-4 rounded-xl text-center transition-all duration-200 cursor-pointer"
+          [class]="dashboardView === 'pending' ? 'bg-yellow-50 ring-2 ring-yellow-300' : 'bg-base-50 hover:bg-yellow-50/50'"
+          (click)="dashboardView = 'pending'">
+          <span class="block text-2xl font-bold text-yellow-600">{{ complianceStats()?.pendingVerification }}</span>
+          <span class="text-xs text-base-500">Pendientes Revisión</span>
+        </button>
+
+        <button class="p-4 rounded-xl text-center transition-all duration-200 cursor-pointer"
+          [class]="dashboardView === 'incomplete' ? 'bg-danger-50 ring-2 ring-danger-300' : 'bg-base-50 hover:bg-danger-50/50'"
+          (click)="dashboardView = 'incomplete'">
+          <span class="block text-2xl font-bold text-danger">{{ complianceStats()?.nonCompliantUsers?.length || 0
+            }}</span>
+          <span class="text-xs text-base-500">Incompletos</span>
+        </button>
+      </div>
+
+      @if (dashboardView === 'incomplete' && complianceStats()?.nonCompliantUsers?.length) {
+      <div class="space-y-3 animate-fade-in">
+        <h4 class="font-semibold text-sm text-base-600 uppercase tracking-wider">Áreas Administrativas Incompletas</h4>
+        <ul class="space-y-2">
+          @for (user of complianceStats()?.nonCompliantUsers; track user.userId) {
+          <li class="p-4 bg-base-50 rounded-xl">
+            <div class="flex items-center justify-between cursor-pointer" (click)="toggleMissingDocs(user.userId)">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-9 h-9 rounded-full bg-gradient-to-br from-primary-400 to-accent-400 text-white flex items-center justify-center text-sm font-bold">
+                  {{ user.fullName.charAt(0) }}</div>
+                <div>
+                  <span class="block text-sm font-semibold text-base-800">{{ user.fullName }}</span>
+                  <span class="text-xs text-base-400">{{ user.email }}</span>
+                </div>
+              </div>
+              <span class="badge-tw badge-danger-tw">{{ user.missingCount }} faltantes</span>
+            </div>
+            @if (expandedUserId === user.userId) {
+            <div class="mt-3 pl-12 space-y-1 animate-slide-down">
+              @for (doc of user.missingDocuments; track doc.id) {
+              <div class="flex items-center gap-2 text-xs text-base-600 py-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-danger"></span>
+                <span>{{ doc.name }}</span>
+                <span class="text-base-400">({{ doc.stageName }})</span>
+                @if (doc.reason === 'expired') {
+                <span class="badge-tw badge-warning-tw">Expirado</span>
+                }
+              </div>
+              }
+            </div>
+            }
+          </li>
+          }
+        </ul>
+      </div>
+      }
+
+      @if (dashboardView === 'pending' && complianceStats()?.pendingVerificationUsers?.length) {
+        <div class="space-y-4 animate-fade-in">
+
+          <div class="flex items-center justify-between bg-warning-50 px-4 py-3 rounded-xl border border-warning-100">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🔍</span>
+              <h4 class="font-bold text-warning-800 text-sm uppercase tracking-wide">Áreas administrativas esperando validación</h4>
+            </div>
+            <button (click)="dashboardView = 'incomplete'"
+              class="btn-ghost-tw btn-sm-tw text-base-500 hover:text-dark-500">
+              <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Cerrar
+            </button>
+          </div>
+
+          <ul class="space-y-3">
+            @for (user of complianceStats()?.pendingVerificationUsers; track user.id) {
+            <li class="card-tw p-0 overflow-hidden transition-all duration-200"
+              [class.ring-2]="reviewingUserId === user.id" [class.ring-primary-300]="reviewingUserId === user.id">
+
+              <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-base-50 transition-colors"
+                (click)="loadUserReview(user.id)">
+                <div class="flex items-center gap-4">
+                  <div
+                    class="w-10 h-10 rounded-full bg-gradient-to-br from-warning-400 to-accent-400 text-white flex items-center justify-center text-sm font-bold shadow-sm">
+                    {{ user.fullName.charAt(0) }}
+                  </div>
+                  <div>
+                    <span class="block text-sm font-bold text-dark-700">{{ user.fullName }}</span>
+                    <div class="flex items-center gap-2 text-xs text-base-500">
+                      <span>{{ user.email }}</span>
+                      <span class="w-1 h-1 rounded-full bg-base-300"></span>
+                      <span>{{ user.profileName }}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="badge-tw badge-warning-tw shadow-sm">{{ user.pendingCount }} pendientes</span>
+                  <svg class="w-5 h-5 text-base-400 transform transition-transform duration-200"
+                    [class.rotate-180]="reviewingUserId === user.id" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              @if (reviewingUserId === user.id && reviewUserChecklist()) {
+              <div class="bg-base-50/50 border-t border-base-100 p-4 animate-slide-down">
+
+                @for (stage of getReviewStages(); track stage.stage) {
+                <div class="mb-5 last:mb-0">
+                  <div class="flex items-center gap-2 mb-3 px-1">
+                    <span
+                      class="text-xs font-bold uppercase tracking-wider text-primary-700 bg-primary-50 px-2 py-1 rounded border border-primary-100">
+                      Etapa {{ stage.stage }}
+                    </span>
+                    <span class="text-xs font-semibold text-base-500">{{ stage.profileName }}</span>
+                  </div>
+
+                  <div class="space-y-2 pl-2 border-l-2 border-base-200">
+                    @for (doc of getReviewDocsByStage(stage.stage); track doc.documentTypeId) {
+                    <div
+                      class="bg-white rounded-lg p-3 border border-base-200 shadow-sm flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center group hover:border-primary-200 transition-colors">
+
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                          <span class="text-sm font-semibold text-dark-700 truncate" [title]="doc.name">{{ doc.name
+                            }}</span>
+                          @if (doc.status === 'UPLOADED') { <span class="badge-tw badge-warning-tw text-[10px] py-0">Por
+                            Revisar</span> }
+                          @if (doc.status === 'VERIFIED') { <span
+                            class="badge-tw badge-success-tw text-[10px] py-0">Verificado</span> }
+                          @if (doc.status === 'REJECTED') { <span
+                            class="badge-tw badge-danger-tw text-[10px] py-0">Rechazado</span> }
+                        </div>
+
+                        <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-base-400 items-center">
+                          @if (doc.isRequired) { <span class="text-danger-600 font-medium flex items-center gap-1"><span
+                              class="w-1.5 h-1.5 rounded-full bg-danger-500"></span>Obligatorio</span> }
+                          @if (doc.period) { <span class="bg-base-100 px-1.5 py-0.5 rounded text-base-600">📅 {{
+                            doc.period }}</span> }
+                          @if (doc.uploaded) { <span>Subido: {{ formatDate(doc.uploadedAt) }}</span> }
+                        </div>
+
+                        @if (doc.rejectionReason) {
+                        <p class="mt-1 text-xs text-danger-600 bg-danger-50 p-1.5 rounded border border-danger-100">
+                          <strong>Motivo rechazo:</strong> {{ doc.rejectionReason }}
+                        </p>
+                        }
+                      </div>
+
+                      <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                        @if (doc.uploaded && doc.fileUrl) {
+                        <a [href]="doc.fileUrl" target="_blank"
+                          class="btn-icon-tw bg-base-50 hover:bg-base-100 text-base-600 border border-base-200 w-8 h-8"
+                          title="Ver archivo">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                        </a>
+                        }
+
+                        @if (doc.status === 'UPLOADED') {
+                        <div class="flex items-center gap-1 bg-base-100 p-1 rounded-lg">
+                          <button (click)="verifyDocument(doc.userDocumentId)"
+                            class="btn-icon-tw bg-white hover:bg-success-50 text-success border border-base-200 hover:border-success-200 w-8 h-8 shadow-sm"
+                            title="Aprobar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                          </button>
+                          <button (click)="rejectDocument(doc.userDocumentId)"
+                            class="btn-icon-tw bg-white hover:bg-danger-50 text-danger border border-base-200 hover:border-danger-200 w-8 h-8 shadow-sm"
+                            title="Rechazar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                        </div>
+                        }
+
+                        @if (doc.status === 'VERIFIED') {
+                        <button (click)="requestReupload(doc.userDocumentId)"
+                          class="btn-sm-tw bg-warning-50 text-warning-700 hover:bg-warning-100 border border-warning-200 flex items-center gap-1"
+                          title="Solicitar corrección">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                          </svg>
+                          <span class="hidden xl:inline">Pedir cambio</span>
+                        </button>
+                        }
+                      </div>
+
+                    </div>
+                    }
+                  </div>
+                </div>
+                }
+              </div>
+              }
+            </li>
+            }
+          </ul>
+        </div>
+        }
+
+      } @else {
+      <div class="text-center py-12">
+        <div class="w-10 h-10 border-4 border-base-200 border-t-primary-500 rounded-full animate-spin mx-auto mb-4">
+        </div>
+        <p class="text-base-400 text-sm">Cargando estadísticas...</p>
+      </div>
+      }
+
+      @if (dashboardView === 'verified') {
+      <div class="space-y-4 animate-fade-in">
+        <div class="flex items-center justify-between bg-green-50 px-4 py-3 rounded-xl border border-green-100">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">✅</span>
+            <h4 class="font-bold text-green-800 text-sm uppercase tracking-wide">Áreas administrativas 100% Validadas</h4>
+          </div>
+          <button (click)="dashboardView = 'incomplete'"
+            class="btn-ghost-tw btn-sm-tw text-base-500 hover:text-dark-500">
+            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Cerrar
+          </button>
+        </div>
+
+        @if (complianceStats()?.verifiedUsers?.length) {
+        <ul class="space-y-3">
+          @for (user of complianceStats()?.verifiedUsers; track user.id) {
+          <li class="card-tw p-0 overflow-hidden transition-all duration-200"
+            [class.ring-2]="reviewingUserId === user.id" [class.ring-green-300]="reviewingUserId === user.id">
+
+            <div class="p-4 flex items-center justify-between cursor-pointer hover:bg-base-50 transition-colors"
+              (click)="loadUserReview(user.id)">
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-green-400 to-green-600 text-white flex items-center justify-center text-sm font-bold shadow-sm">
+                  {{ user.fullName.charAt(0) }}
+                </div>
+                <div>
+                  <span class="block text-sm font-bold text-dark-700">{{ user.fullName }}</span>
+                  <div class="flex items-center gap-2 text-xs text-base-500">
+                    <span>{{ user.email }}</span>
+                    <span class="w-1 h-1 rounded-full bg-base-300"></span>
+                    <span>{{ user.profileName }}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="badge-tw bg-green-100 text-green-700 shadow-sm">Completo</span>
+                <svg class="w-5 h-5 text-base-400 transform transition-transform duration-200"
+                  [class.rotate-90]="reviewingUserId === user.id" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Detalle expandido: Documentos verificados del usuario -->
+            @if (reviewingUserId === user.id && reviewUserChecklist()) {
+            <div class="border-t border-base-100 bg-base-50/50 p-4 animate-fade-in">
+              <div class="space-y-2">
+                @for (doc of reviewUserChecklist()?.checklist; track doc.documentTypeId) {
+                @if (doc.status === 'VERIFIED') {
+                <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-green-100">
+                  <div class="flex items-center gap-3">
+                    <span class="text-base">{{ getDocIcon(doc.name) }}</span>
+                    <div>
+                      <span class="text-sm font-medium text-dark-700">{{ doc.name }}</span>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="text-[10px] text-green-600 font-medium">✓ Verificado</span>
+                        @if (doc.period) {
+                        <span class="text-[10px] bg-base-100 text-base-500 px-1.5 py-0.5 rounded">📅 {{ doc.period }}</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    @if (doc.fileUrl) {
+                    <a [href]="doc.fileUrl" target="_blank" class="btn-sm-tw bg-base-100 text-base-600 hover:bg-base-200 text-xs">
+                      Ver
+                    </a>
+                    }
+                    <button class="btn-sm-tw bg-orange-50 text-orange-600 hover:bg-orange-100 text-xs"
+                      (click)="revokeVerification(doc.userDocumentId)"
+                      title="Revocar validación y solicitar re-subida">
+                      🔄 Revocar
+                    </button>
+                  </div>
+                </div>
+                }
+                }
+              </div>
+            </div>
+            }
+          </li>
+          }
+        </ul>
+        } @else {
+        <div class="text-center py-8 text-base-400">
+          <p class="text-sm">No hay Informantes con documentación 100% validada en este periodo.</p>
+        </div>
+        }
+      </div>
+      }
+      
+    </div>
+    }
+    @if (adminTab() === 'users') {
+    <div class="grid gap-6 animate-fade-in"
+      [style.grid-template-columns]="currentUserRole === 'OFFICIAL' ? '1fr' : '380px 1fr'">
+
+      @if (currentUserRole === 'ADMIN') {
+      <div class="card-tw p-6">
+        <div class="flex items-center justify-between mb-5 pb-4 border-b border-base-100">
+          <h3 class="font-display text-base font-bold text-dark-500">
+            {{ editingUserId ? 'Editar Usuario' : 'Nuevo Usuario' }}
+          </h3>
+          @if (editingUserId) {
+          <button class="btn-ghost-tw btn-sm-tw text-base-400" (click)="cancelEdit()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Cancelar
+          </button>
+          }
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Nombre Completo</label>
+            <input type="text" formControlName="fullName" placeholder="Ej. Área administrativa" class="input-tw">
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Correo Electrónico</label>
+            <input type="email" formControlName="email" placeholder="correo@ejemplo.com" class="input-tw">
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Contraseña {{ editingUserId ? '(opcional)' :
+              '' }}</label>
+            <input type="password" formControlName="password" placeholder="Mínimo 6 caracteres" class="input-tw">
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Rol</label>
+            <select formControlName="role" class="input-tw">
+              <option value="CITIZEN">Ciudadano</option>
+              <option value="OBLIGATED_SUBJECT">Sujeto Obligado</option>
+              <option value="ADMINISTRATIVE_AREA">Área Administrativa</option>
+              <!-- <option value="OFFICIAL">Funcionario</option> -->
+              <option value="ADMIN">Administrador</option>
+            </select>
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Imagen (opcional)</label>
+            @if (registerForm.get('documentUrl')?.value) {
+            <div class="flex items-center gap-3 p-3 bg-base-50 rounded-xl">
+              <img [src]="registerForm.get('documentUrl')?.value" alt="Logo" class="w-16 h-16 rounded-lg object-cover">
+              <button type="button" class="btn-danger-tw btn-sm-tw"
+                (click)="registerForm.patchValue({ documentUrl: null })">Eliminar</button>
+            </div>
+            } @else {
+            <input type="file" accept="image/*" (change)="uploadUserPhoto($event)" class="input-tw text-sm"
+              [disabled]="isUploading">
+            @if (isUploading) {
+            <small class="text-primary text-xs mt-1 block animate-pulse-soft">Subiendo imagen...</small>
+            }
+            }
+          </div>
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Fracciones Asignadas</label>
+            <div class="max-h-70 overflow-y-auto border border-base-200 rounded-xl p-2 scrollbar-thin">
+              @for (node of profileTree(); track node.profile.id) {
+              <label
+                class="flex items-center gap-2 py-1.5 rounded-lg cursor-pointer hover:bg-primary-50/50 transition-colors"
+                [style.padding-left.px]="12 + node.level * 20">
+
+                <!-- Línea de conexión visual -->
+                @if (node.level > 0) {
+                <span class="text-base-300 text-xs select-none"
+                  [class]="node.hasChildren ? 'text-primary-400' : 'text-base-300'">
+                  {{ node.hasChildren ? '┣' : '┗' }}
+                </span>
+                }
+
+                <input type="checkbox" [checked]="selectedProfileIds().includes(node.profile.id)"
+                  (change)="toggleProfile(node.profile.id)" class="w-4 h-4 accent-primary-500 rounded shrink-0">
+
+                <!-- Ícono según nivel -->
+                <span class="text-sm shrink-0">
+                  {{ node.level === 0 ? '📜' : node.level === 1 ? '📂' : '📄' }}
+                </span>
+
+                <span class="text-sm truncate"
+                  [class]="node.level === 0 ? 'font-bold text-dark-700' :
+                           node.level === 1 ? 'font-semibold text-base-700' : 'text-base-600'">
+                  {{ node.profile.name }}
+                </span>
+
+                @if (selectedProfileIds().includes(node.profile.id)) {
+                <span class="ml-auto shrink-0 w-2 h-2 rounded-full bg-primary-500"></span>
+                }
+              </label>
+              }
+            </div>
+          </div>
+          <button type="submit" class="btn-primary-tw w-full" [disabled]="registerForm.invalid || isUploading">
+            {{ editingUserId ? 'Guardar Cambios' : 'Crear Usuario' }}
+          </button>
+        </form>
+      </div>
+      }
+
+      <div class="card-tw p-6">
+        <div class="flex items-center justify-between mb-5 pb-4 border-b border-base-100">
+          <h3 class="font-display text-base font-bold text-dark-500">Usuarios Registrados</h3>
+          <button class="btn-ghost-tw btn-sm-tw" (click)="loadUsers()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Refrescar
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 bg-base-50 rounded-xl px-4 py-2.5 mb-5">
+          <svg class="w-4 h-4 text-base-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" placeholder="Buscar por nombre o correo..."
+            (input)="searchTerm.set($any($event.target).value); usersPage.set(1)"
+            class="flex-1 bg-transparent border-0 outline-none text-sm placeholder-base-400">
+        </div>
+
+        <div class="overflow-x-auto rounded-xl">
+          <table class="table-tw">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of paginatedUsers(); track user.id) {
+              <tr>
+                <td>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-400 to-accent-400 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      {{ user.fullName.charAt(0) }}</div>
+                    <span class="font-medium text-base-800">{{ user.fullName }}</span>
+                  </div>
+                </td>
+                <td class="text-base-500">{{ user.email }}</td>
+                <td>
+                  <!-- CAMBIO 4: Badge para ADMINISTRATIVE_AREA -->
+                  <span class="badge-tw" [class]="user.role === 'ADMIN' ? 'badge-primary-tw' :
+                                   user.role === 'OFFICIAL' ? 'badge-success-tw' :
+                                   user.role === 'OBLIGATED_SUBJECT' ? 'badge-accent-tw' :
+                                   user.role === 'ADMINISTRATIVE_AREA' ? 'badge-info-tw' : 'badge-info-tw'">
+                    {{ getRoleLabel(user.role) }}
+                  </span>
+                </td>
+                <td>
+                  <div class="flex gap-1">
+                    <button class="btn-icon-tw hover:bg-blue-50 text-blue-500" (click)="loadUserReview(user.id, user.fullName)"
+                      title="Ver/Validar">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </button>
+                    @if (currentUserRole === 'ADMIN') {                      
+                      <button class="btn-icon-tw hover:bg-yellow-50 text-yellow-600" (click)="editUser(user)"
+                        title="Editar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </button>
+                      <button class="btn-icon-tw hover:bg-danger-50 text-danger"
+                        (click)="deleteUser(user.id, user.fullName)" title="Eliminar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    }
+                  </div>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+
+          @if (filteredUsers().length === 0) {
+          <div class="text-center py-12">
+            <span class="text-4xl block mb-3">📭</span>
+            <p class="text-base-400 text-sm">No se encontraron usuarios</p>
+          </div>
+          }
+        </div>
+
+        <!-- Paginador -->
+        <div class="flex items-center justify-between px-4 py-3 border-t border-base-100">
+          <div class="flex items-center gap-2 text-sm text-base-500">
+            <span>Mostrar</span>
+            <select [ngModel]="usersPageSize()" (ngModelChange)="onUsersPageSizeChange($event)"
+              class="input-tw text-xs py-1 px-2 w-20">
+              @for (size of usersPageSizes; track size) {
+              <option [value]="size">{{ size }}</option>
+              }
+            </select>
+            <span>de {{ filteredUsers().length }}</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button class="btn-icon-tw text-md text-dark-800" [disabled]="usersPage() === 1" (click)="usersPage.set(1)">
+              ««
+            </button>
+            <button class="btn-icon-tw text-md text-dark-800" [disabled]="usersPage() === 1"
+              (click)="usersPage.set(usersPage() - 1)">
+              ‹
+            </button>
+            <span class="px-3 py-1 text-xs font-semibold text-base-600">
+              {{ usersPage() }} / {{ usersTotalPages() }}
+            </span>
+            <button class="btn-icon-tw text-md text-dark-800" [disabled]="usersPage() >= usersTotalPages()"
+              (click)="usersPage.set(usersPage() + 1)">
+              ›
+            </button>
+            <button class="btn-icon-tw text-md text-dark-800" [disabled]="usersPage() >= usersTotalPages()"
+              (click)="usersPage.set(usersTotalPages())">
+              »»
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+
+    @if (adminTab() === 'profiles') {
+    <div class="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 animate-fade-in">
+
+      <div class="card-tw p-6">
+        <div class="flex items-center justify-between mb-5 pb-4 border-b border-base-100">
+          <h3 class="font-display text-base font-bold text-dark-500">
+            {{ editingProfileId ? 'Editar Fracción' : 'Nueva Fracción' }}
+          </h3>
+          @if (editingProfileId) {
+          <button class="btn-ghost-tw btn-sm-tw text-base-400" (click)="cancelEditProfile()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Cancelar
+          </button>
+          }
+        </div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="onProfileSubmit()">
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Nombre</label>
+            <input type="text" formControlName="name" placeholder="Ley | Artículo | Fracción" class="input-tw">
+          </div>
+          <div class="mb-4">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Descripción</label>
+            <textarea formControlName="description" placeholder="Descripción de la Ley, Artículo o fracción..."
+              class="input-tw" rows="10"></textarea>
+          </div>
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Antecesor (Ley->Artículo->Fracción)</label>
+            <select formControlName="parentId" class="input-tw">
+              <option value="">Sin antecesor</option>
+              @for (profile of allProfiles(); track profile.id) {
+              <option [value]="profile.id">{{ profile.name }}</option>
+              }
+            </select>
+          </div>
+          <div class="mb-5">
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" formControlName="isActive" class="w-4 h-4 accent-primary-500 rounded">
+              <span class="text-sm text-base-700">Visible para asignación</span>
+            </label>
+            <p class="text-[10px] text-base-400 mt-1 ml-6.5">Si se desmarca, la fracción no aparecerá en el selector de asignación pero se mantendrá para consulta histórica.</p>
+          </div>
+          <button type="submit" class="btn-primary-tw w-full" [disabled]="profileForm.invalid">
+            {{ editingProfileId ? 'Guardar Cambios' : 'Crear Fracción' }}
+          </button>
+        </form>
+      </div>
+
+      <div class="space-y-6">
+        <div class="card-tw p-6">
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-base-100">
+            <h3 class="font-display text-base font-bold text-dark-500">Fracciones</h3>
+            <span class="badge-tw badge-primary-tw">{{ allProfiles().length }}</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl">
+            <table class="table-tw">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Padre</th>
+                  <th>Obligaciones</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (profile of paginatedProfiles(); track profile.id) {
+                <tr [class.selected]="selectedProfileId() === profile.id">
+                  <td>
+                    <span class="font-semibold" [class]="profile.isActive !== false ? 'text-base-800' : 'text-base-400'">{{ profile.name }}</span>
+                    @if (profile.isActive === false) {
+                    <span class="ml-1.5 text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-base-200 text-base-500">Inactiva</span>
+                    }
+                    @if (profile.description) {
+                    <br><small class="text-base-400">{{ profile.description.length > 100 ?
+                      profile.description.substring(0, 100) + '...' : profile.description }}</small>
+                    }
+                    @if (editingTagsId === profile.id && editingTagsType === 'profile') {
+                    <div class="flex items-center gap-1.5 mt-1.5">
+                      <input type="text" [(ngModel)]="editingTagsValue" class="input-tw text-xs py-1 flex-1"
+                        placeholder="Tag1, Tag2...">
+                      <button class="btn-primary-tw btn-sm-tw text-xs px-2 py-1" (click)="saveEditTags()">✓</button>
+                      <button class="btn-ghost-tw btn-sm-tw text-xs px-2 py-1" (click)="cancelEditTags()">✕</button>
+                    </div>
+                    } @else {
+                    <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                      @for (tag of profile.tags; track tag) {
+                      <span
+                        class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-primary-50 text-primary-700 border border-primary-100">{{
+                        tag }}</span>
+                      }
+                      <button class="text-base-300 hover:text-primary-600 transition-colors"
+                        (click)="startEditTags(profile.id, 'profile', profile.tags || [])" title="Editar tags">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                        </svg>
+                      </button>
+                    </div>
+                    }
+                  </td>
+                  <td class="text-base-500">{{ profile.parent?.name || '—' }}</td>
+                  <td>
+                    <span
+                      class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-100 text-primary-700 text-xs font-bold">{{
+                      profile.documentTypes.length || 0 }}</span>
+                  </td>
+                  <td>
+                    <div class="flex gap-1">
+                      <button class="btn-icon-tw hover:bg-blue-50 text-blue-500" (click)="selectProfile(profile.id)"
+                        title="Ver obligaciones">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                      </button>
+                      <button class="btn-icon-tw hover:bg-yellow-50 text-yellow-600" (click)="editProfile(profile)"
+                        title="Editar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </button>
+                      <button class="btn-icon-tw hover:bg-danger-50 text-danger"
+                        (click)="deleteProfile(profile.id, profile.name)" title="Eliminar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+            <div class="flex items-center justify-between px-4 py-3 border-t border-base-100">
+              <div class="flex items-center gap-2 text-sm text-base-500">
+                <span>Mostrar</span>
+                <select [ngModel]="profilesPageSize()" (ngModelChange)="onProfilesPageSizeChange($event)"
+                  class="input-tw text-xs py-1 px-2 w-20">
+                  @for (size of profilesPageSizes; track size) {
+                  <option [value]="size">{{ size }}</option>
+                  }
+                </select>
+                <span>de {{ allProfiles().length }}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button class="btn-icon-tw text-md text-dark-800" [disabled]="profilesPage() === 1" (click)="profilesPage.set(1)">
+                  ««
+                </button>
+                <button class="btn-icon-tw text-md text-dark-800" [disabled]="profilesPage() === 1"
+                  (click)="profilesPage.set(profilesPage() - 1)">
+                  ‹
+                </button>
+                <span class="px-3 py-1 text-xs font-semibold text-base-600">
+                  {{ profilesPage() }} / {{ profilesTotalPages() }}
+                </span>
+                <button class="btn-icon-tw text-md text-dark-800" [disabled]="profilesPage() >= profilesTotalPages()"
+                  (click)="profilesPage.set(profilesPage() + 1)">
+                  ›
+                </button>
+                <button class="btn-icon-tw text-md text-dark-800" [disabled]="profilesPage() >= profilesTotalPages()"
+                  (click)="profilesPage.set(profilesTotalPages())">
+                  »»
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (showObligationsModal && selectedProfileId()) {
+          <div class="modal-overlay-tw" (click)="showObligationsModal = false; selectedProfileId.set(null); cancelEditDocType()">
+            <div class="modal-content-tw max-w-4xl max-h-[85vh] overflow-y-auto" (click)="$event.stopPropagation()">
+
+              <!-- Header -->
+              <div class="flex items-center justify-between px-6 py-4 border-b border-base-100 bg-base-50/50 sticky top-0 z-10">
+                <h3 class="font-display text-lg font-bold text-dark-500">
+                  Obligaciones de: {{ selectedProfile()?.name }}
+                </h3>
+                <button class="btn-icon-tw hover:bg-base-200 text-base-400"
+                  (click)="showObligationsModal = false; selectedProfileId.set(null); cancelEditDocType()">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3 mb-5 p-4 bg-base-50 rounded-xl"
+                  [formGroup]="docTypeForm">
+                  <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-3 items-center">
+                    <input type="text" formControlName="name" placeholder="Nombre de obligación" class="input-tw text-sm">
+                    <select formControlName="periodicity" class="input-tw text-sm">
+                      <option value="TRIMESTRAL">Trimestral</option>
+                      <option value="MENSUAL">Mensual</option>
+                      <option value="ANUAL">Anual</option>
+                    </select>
+                  </div>
+                  <div class="flex gap-2 self-end">
+                    <button class="btn-primary-tw btn-md-tw" (click)="onSubmitDocType()">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        @if (editingDocTypeId) {
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                        } @else {
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        }
+                      </svg>
+                      {{ editingDocTypeId ? 'Guardar' : 'Agregar' }}
+                    </button>
+                    @if (editingDocTypeId) {
+                    <button class="btn-ghost-tw btn-sm-tw text-base-500" (click)="cancelEditDocType()">
+                      Cancelar
+                    </button>
+                    }
+                  </div>
+                </div>
+
+                @if (selectedProfile()?.documentTypes?.length) {
+                  <div class="space-y-2 mb-5">
+                    <h4 class="text-xs font-bold text-base-500 uppercase tracking-wider">Propias</h4>
+                    @for (doc of selectedProfile()?.documentTypes; track doc.id) {
+                      <div
+                        class="flex items-center justify-between p-3 bg-white rounded-xl border border-base-100 hover:border-primary-200 transition-colors">
+                        <div class="flex items-center gap-3">
+                          <span class="text-lg">📄</span>
+                          <div>
+                            <span class="text-sm font-medium text-base-800">{{ doc.name }}</span>
+                            <div class="flex gap-1.5 mt-1">
+                              @if (doc.hasExpiration) { <span class="badge-tw badge-warning-tw">{{ doc.expirationDays }}d</span> }
+                              <span class="badge-tw" [style.background]="doc.periodicity === 'MENSUAL' ? '#7C3AED' : doc.periodicity === 'ANUAL' ? '#0891B2' : '#2563EB'" style="color:white">
+                                {{ doc.periodicity === 'MENSUAL' ? 'Mensual' : doc.periodicity === 'ANUAL' ? 'Anual' : 'Trimestral' }}
+                              </span>
+                            </div>
+                            @if (editingTagsId === doc.id && editingTagsType === 'docType') {
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                              <input type="text" [(ngModel)]="editingTagsValue" class="input-tw text-xs py-1 flex-1"
+                                placeholder="Tag1, Tag2...">
+                              <button class="btn-primary-tw btn-sm-tw text-xs px-2 py-1" (click)="saveEditTags()">✓</button>
+                              <button class="btn-ghost-tw btn-sm-tw text-xs px-2 py-1" (click)="cancelEditTags()">✕</button>
+                            </div>
+                            } @else {
+                            <div class="flex flex-wrap items-center gap-1 mt-1.5">
+                              @for (tag of doc.tags; track tag) {
+                              <span
+                                class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-accent-50 text-accent-700 border border-accent-100">{{
+                                tag }}</span>
+                              }
+                              <button class="text-base-300 hover:text-accent-600 transition-colors"
+                                (click)="startEditTags(doc.id, 'docType', doc.tags || [])" title="Editar tags">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg>
+                              </button>
+                            </div>
+                            }
+                          </div>
+                        </div>
+                        <div class="flex gap-1">
+                          <button class="btn-icon-tw hover:bg-yellow-50 text-yellow-600" (click)="editDocType(doc)" title="Editar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                          </button>
+                          <button class="btn-icon-tw hover:bg-danger-50 text-danger" (click)="deleteDocType(doc)" title="Eliminar">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    }
+                  </div>
+                }
+
+                @if (inheritedDocs().length) {
+                <div class="space-y-2">
+                  <h4 class="text-xs font-bold text-base-500 uppercase tracking-wider">Heredadas</h4>
+                  @for (doc of inheritedDocs(); track doc.id) {
+                  <div class="flex items-center justify-between p-3 bg-primary-50/30 rounded-xl border border-primary-100">
+                    <div class="flex items-center gap-3">
+                      <span class="text-lg">📎</span>
+                      <div>
+                        <span class="text-sm font-medium text-base-800">{{ doc.name }}</span>
+                        <span class="text-xs text-base-400 ml-2">(de {{ doc.profileName }})</span>
+                      </div>
+                    </div>
+                    <label class="flex items-center gap-2 text-sm cursor-pointer">
+                      <input type="checkbox" [checked]="doc.isRequired" (change)="onOverrideChange(doc, $event)"
+                        class="w-4 h-4 accent-primary-500 rounded">
+                      <span class="text-xs" [class]="doc.overridden ? 'text-accent font-semibold' : 'text-base-400'">
+                        {{ doc.isRequired ? 'Requerido' : 'Opcional' }}
+                        {{ doc.overridden ? '(override)' : '' }}
+                      </span>
+                    </label>
+                  </div>
+                  }
+                </div>
+                }
+              </div>
+
+            </div>
+          </div>
+          }
+      </div>
+    </div>
+    }
+
+    @if (adminTab() === 'requests') {
+    <div class="space-y-4 animate-fade-in">
+      @for (request of obligatedRequests(); track request.id) {
+      <div class="card-tw p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <span class="font-mono text-xs text-base-400">{{ request.folio }}</span>
+            <h4 class="font-semibold text-base-800 text-sm mt-1">{{ request.citizen?.fullName }}</h4>
+            <span class="text-xs text-base-400">→ {{ request.obligatedSubject?.fullName }}</span>
+          </div>
+          <span class="badge-tw" [class]="request.status === 'PENDING' ? 'badge-warning-tw' :
+                           request.status === 'ANSWERED' ? 'badge-success-tw' :
+                           request.status === 'ANSWERED_LATE' ? 'badge-info-tw' :
+                           request.status === 'CLARIFICATION_REQUESTED' ? 'badge-accent-tw' :
+                           request.status === 'EXPIRED' ? 'badge-danger-tw' : 'badge-info-tw'">
+            {{ getStatusLabel(request.status) }}
+          </span>
+        </div>
+        <p class="text-sm text-base-600 mb-3">{{ request.requestText }}</p>
+        <div class="flex items-center gap-4 text-xs text-base-400">
+          <span>Creada: {{ formatDate(request.createdAt) }}</span>
+          <span>Vence: {{ formatDate(request.extensionRequested ? request.extensionDeadline : request.responseDeadline)
+            }}</span>
+        </div>
+
+        @if (request.status === 'PENDING' || request.status === 'IN_PROGRESS' || request.status === 'EXTENDED') {
+        <div class="flex gap-2 justify-end pt-3 border-t border-base-100 mt-3">
+          <button class="btn-outline-tw btn-sm-tw" (click)="openClarificationModal(request)">Aclaración</button>
+          <button class="btn-primary-tw btn-sm-tw" (click)="openResponseModal(request)">Responder</button>
+        </div>
+        }
+
+        @if (request.responseText) {
+        <div class="mt-3 p-3 bg-green-50 border-l-4 border-green-400 rounded-r-xl">
+          <h5 class="text-xs font-bold text-green-800 mb-1">Respuesta:</h5>
+          <p class="text-sm text-green-700">{{ request.responseText }}</p>
+        </div>
+        }
+
+        @if (request.extensionRequested) {
+        <div class="mt-3 p-3 bg-accent-50 border-l-4 border-accent rounded-r-xl">
+          <span class="text-xs font-bold text-accent-700">Prórroga solicitada (+5 días)</span>
+          <p class="text-sm text-accent-600">{{ request.extensionJustification }}</p>
+        </div>
+        }
+
+        @if (request.clarificationText) {
+        <div class="mt-3 p-3 bg-blue-50 border-l-4 border-blue-400 rounded-r-xl">
+          <h5 class="text-xs font-bold text-blue-800 mb-1">Aclaración solicitada:</h5>
+          <p class="text-sm text-blue-700">{{ request.clarificationText }}</p>
+        </div>
+        }
+        @if (request.clarificationResponse) {
+        <div class="mt-2 p-3 bg-green-50 border-l-4 border-green-400 rounded-r-xl">
+          <h5 class="text-xs font-bold text-green-800 mb-1">✅ Respuesta del ciudadano:</h5>
+          <p class="text-sm text-green-700">{{ request.clarificationResponse }}</p>
+        </div>
+        }
+
+      </div>
+      } @empty {
+      <div class="card-tw text-center py-16">
+        <span class="text-5xl block mb-4">📭</span>
+        <p class="text-base-500">No hay solicitudes de información registradas</p>
+      </div>
+      }
+    </div>
+    }
+
+    @if (adminTab() === 'reports') {
+    <div class="space-y-6 animate-fade-in">
+
+      <!-- Filtros -->
+      <div class="card-tw p-6">
+        <div class="flex flex-wrap items-end gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Trimestre</label>
+            <select [ngModel]="reportQuarter()" (ngModelChange)="reportQuarter.set($event)"
+              class="input-tw text-sm w-100">
+              <option [value]="1">Trimestre 1 (Enero - Febrero - Marzo)</option>
+              <option [value]="2">Trimestre 2 (Abril - Mayo - Junio)</option>
+              <option [value]="3">Trimestre 3 (Julio - Agosto - Septiembre)</option>
+              <option [value]="4">Trimestre 4 (Octubre - Noviembre - Diciembre)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-base-600 mb-1.5">Año</label>
+            <select [ngModel]="reportYear()" (ngModelChange)="reportYear.set($event)" class="input-tw text-sm w-28">
+              @for (y of reportYears; track y) {
+              <option [value]="y">{{ y }}</option>
+              }
+            </select>
+          </div>
+
+          <button class="btn-primary-tw btn-md-tw" (click)="loadComplianceReport()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            Generar Reporte
+          </button>
+
+          <button
+            class="btn-md-tw flex items-center gap-1.5 border border-primary-500 text-primary-600 hover:bg-primary-50 transition-colors bg-white rounded-md px-3 py-1.5"
+            (click)="setDefaultPeriod()" title="Establecer este periodo para subir nuevos documentos">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            Definir periodo por defecto
+          </button>
+
+          @if (defaultQuarter() && defaultYear()) {
+          <div
+            class="ml-auto flex items-center gap-2 bg-green-50 text-green-700 px-3 py-2 rounded-lg border border-green-200 text-xs shadow-sm">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+            </span>
+            <span class="font-bold uppercase tracking-wide">
+              Activo: T{{ defaultQuarter() }} - {{ defaultYear() }}
+            </span>
+          </div>
+          }
+        </div>
+      </div>
+
+      @if (reportLoading()) {
+      <div class="flex items-center justify-center py-12">
+        <div class="w-8 h-8 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
+        <span class="ml-3 text-base-500">Generando reporte...</span>
+      </div>
+      }
+
+      @if (complianceReport() && !reportLoading()) {
+      <!-- Título -->
+      <div class="card-tw p-6 text-center">
+        <h2 class="font-display text-xl font-bold text-dark-500">Reporte de Cumplimiento</h2>
+        <p class="text-base-500 mt-1">{{ complianceReport().quarterLabel }} · {{ complianceReport().year }}</p>
+      </div>
+
+      <!-- Gauge Principal -->
+      <div class="card-tw p-8 flex flex-col items-center">
+        <h3 class="font-display text-sm font-bold text-base-600 uppercase tracking-wider mb-6">Cumplimiento Global del
+          Sujeto Obligado</h3>
+        <div class="relative w-44 h-44 rounded-full"
+          [style.background]="getGaugeStyle(complianceReport().global.compliancePercent)">
+          <div class="absolute inset-4 rounded-full bg-white flex flex-col items-center justify-center">
+            <span class="text-4xl font-extrabold"
+              [class]="getGaugeTextColor(complianceReport().global.compliancePercent)">{{
+              complianceReport().global.compliancePercent }}%</span>
+            <span class="text-xs text-base-400 mt-1">de cumplimiento</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-4 mt-6 text-center">
+          <div>
+            <span class="block text-lg font-bold text-blue-600">{{ complianceReport().global.totalRequired }}</span>
+            <span class="text-[10px] text-base-400">Requeridos</span>
+          </div>
+          <div>
+            <span class="block text-lg font-bold text-green-600">{{ complianceReport().global.verified }}</span>
+            <span class="text-[10px] text-base-400">Verificados</span>
+          </div>
+          <div>
+            <span class="block text-lg font-bold text-yellow-600">{{ complianceReport().global.uploaded }}</span>
+            <span class="text-[10px] text-base-400">Subidos</span>
+          </div>
+          <div>
+            <span class="block text-lg font-bold text-orange-500">{{ complianceReport().global.pending }}</span>
+            <span class="text-[10px] text-base-400">Pendientes</span>
+          </div>
+          <div>
+            <span class="block text-lg font-bold text-red-600">{{ complianceReport().global.rejected }}</span>
+            <span class="text-[10px] text-base-400">Rechazados</span>
+          </div>
+          <div>
+            <span class="block text-lg font-bold text-base-500">{{ complianceReport().global.missing }}</span>
+            <span class="text-[10px] text-base-400">Faltantes</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gauges por Área -->
+      @if (complianceReport().areas.length > 0) {
+      <div class="card-tw p-6">
+        <h3 class="font-display text-sm font-bold text-base-600 uppercase tracking-wider mb-6">Cumplimiento por Área
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+          @for (area of complianceReport().areas; track area.id) {
+          <div class="flex flex-col items-center p-4 rounded-2xl bg-base-50 hover:shadow-md transition-shadow">
+            <div class="relative w-24 h-24 rounded-full" [style.background]="getGaugeStyle(area.compliancePercent)">
+              <div class="absolute inset-2.5 rounded-full bg-white flex flex-col items-center justify-center">
+                <span class="text-xl font-extrabold" [class]="getGaugeTextColor(area.compliancePercent)">{{
+                  area.compliancePercent }}%</span>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-base-700 mt-3 text-center leading-tight">{{ area.name }}</span>
+            <span class="text-[10px] text-base-400 mt-0.5">{{ area.verified }}/{{ area.totalRequired }}
+              verificados</span>
+          </div>
+          }
+        </div>
+      </div>
+
+      <!-- Tabla Detalle -->
+      <div class="card-tw p-6">
+        <h3 class="font-display text-sm font-bold text-base-600 uppercase tracking-wider mb-4">Detalle por Área</h3>
+        <div class="overflow-x-auto rounded-xl">
+          <table class="table-tw">
+            <thead>
+              <tr>
+                <th>Área</th>
+                <th class="text-center">Requeridos</th>
+                <th class="text-center">Verificados</th>
+                <th class="text-center">Subidos</th>
+                <th class="text-center">Pendientes</th>
+                <th class="text-center">Rechazados</th>
+                <th class="text-center">Faltantes</th>
+                <th class="text-center">% Cumplimiento</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (area of complianceReport().areas; track area.id) {
+              <tr>
+                <td>
+                  <span class="font-semibold text-base-800">{{ area.name }}</span>
+                  <br><small class="text-base-400">{{ area.role === 'ADMINISTRATIVE_AREA' ? 'Área Administrativa' :
+                    'Sujeto Obligado' }}</small>
+                </td>
+                <td class="text-center font-semibold">{{ area.totalRequired }}</td>
+                <td class="text-center text-green-600 font-semibold">{{ area.verified }}</td>
+                <td class="text-center text-yellow-600 font-semibold">{{ area.uploaded }}</td>
+                <td class="text-center text-orange-500 font-semibold">{{ area.pending }}</td>
+                <td class="text-center text-red-600 font-semibold">{{ area.rejected }}</td>
+                <td class="text-center text-base-500 font-semibold">{{ area.missing }}</td>
+                <td class="text-center">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold"
+                    [class]="area.compliancePercent >= 76 ? 'bg-green-100 text-green-700' :
+                                      area.compliancePercent >= 51 ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700'">
+                    {{ area.compliancePercent }}%
+                  </span>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+      } @else {
+      <div class="card-tw p-8 text-center">
+        <span class="text-4xl block mb-3">📊</span>
+        <p class="text-base-400">No hay áreas con obligaciones asignadas para este periodo</p>
+      </div>
+      }
+      }
+
+    </div>
+    }
+
+    @if (adminTab() === 'audit') {
+      <div class="space-y-6 animate-fade-in">
+        <div class="card-tw p-6">
+          <h3 class="font-display text-base font-bold text-dark-500 mb-4">Filtros</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+            <div>
+              <label class="block text-xs font-semibold text-base-600 mb-1.5">Entidad</label>
+              <select [(ngModel)]="auditFilters.entity" class="input-tw text-sm">
+                <option value="">Todas</option>
+                <option value="users">Usuarios</option>
+                <option value="profiles">Fracciones</option>
+                <option value="user-documents">Documentos</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-base-600 mb-1.5">Acción</label>
+              <select [(ngModel)]="auditFilters.action" class="input-tw text-sm">
+                <option value="">Todas</option>
+                <option value="CREATE">Crear</option>
+                <option value="UPDATE">Actualizar</option>
+                <option value="DELETE">Eliminar</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-base-600 mb-1.5">Desde</label>
+              <input type="date" [(ngModel)]="auditFilters.from" class="input-tw text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-base-600 mb-1.5">Hasta</label>
+              <input type="date" [(ngModel)]="auditFilters.to" class="input-tw text-sm">
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button class="btn-primary-tw btn-sm-tw" (click)="applyAuditFilters()">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              Buscar
+            </button>
+            <button class="btn-secondary-tw btn-sm-tw" (click)="clearAuditFilters()">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="card-tw p-6">
+          <div class="flex items-center justify-between mb-5 pb-4 border-b border-base-100">
+            <h3 class="font-display text-base font-bold text-dark-500">Registros de Auditoría</h3>
+            <span class="badge-tw badge-primary-tw">{{ auditLogs().length }} registros</span>
+          </div>
+          <div class="overflow-x-auto rounded-xl">
+            <table class="table-tw">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Usuario</th>
+                  <th>Acción</th>
+                  <th>Entidad</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (log of auditLogs(); track log.id) {
+                <tr>
+                  <td class="text-xs text-base-500 whitespace-nowrap">{{ formatDate(log.createdAt) }}</td>
+                  <td class="text-sm">{{ log.userEmail || 'Sistema' }}</td>
+                  <td>
+                    <span class="badge-tw" [class]="log.action === 'CREATE' ? 'badge-success-tw' :
+                                    log.action === 'UPDATE' ? 'badge-info-tw' : 'badge-danger-tw'">
+                      {{ getActionIcon(log.action) }} {{ log.action }}
+                    </span>
+                  </td>
+                  <td class="font-semibold text-dark-500 text-sm">{{ log.entity }}</td>
+                  <td>
+                    <button class="btn-outline-tw btn-sm-tw px-3 py-1" (click)="viewAuditDetail(log)">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                      Ver
+                    </button>
+                  </td>
+                </tr>
+                }
+              </tbody>
+            </table>
+            @if (auditLogs().length === 0) {
+            <div class="text-center py-12">
+              <span class="text-4xl block mb-3">📭</span>
+              <p class="text-base-400 text-sm">No hay registros de auditoría</p>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+    
+    <!-- MODAL VER/VALIDAR USUARIO (fuera de cualquier adminTab) -->
+    @if (showUserReviewModal && reviewUserChecklist()) {
+      <div class="modal-overlay-tw" (click)="showUserReviewModal = false">
+        <div class="modal-content-tw max-w-3xl max-h-[85vh] overflow-y-auto" (click)="$event.stopPropagation()">
+
+          <div class="flex items-center justify-between px-6 py-4 border-b border-base-100 bg-base-50/50 sticky top-0 z-10">
+            <div>
+              <h3 class="font-display text-lg font-bold text-dark-500">Expediente de: {{ reviewingUserName }}</h3>
+              <p class="text-xs text-base-400 mt-0.5">{{ reviewUserChecklist()?.profile?.name }}</p>
+            </div>
+            <button class="btn-icon-tw hover:bg-base-200 text-base-400"
+              (click)="showUserReviewModal = false">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="p-6 space-y-2">
+            @for (doc of reviewUserChecklist()?.checklist; track doc.documentTypeId) {
+            <div class="flex items-center justify-between p-3 rounded-xl border transition-colors"
+              [class]="doc.status === 'VERIFIED' ? 'bg-green-50 border-green-100' :
+                      doc.status === 'UPLOADED' ? 'bg-yellow-50 border-yellow-100' :
+                      doc.status === 'REJECTED' ? 'bg-red-50 border-red-100' :
+                      doc.status === 'REQUIRES_REUPLOAD' ? 'bg-orange-50 border-orange-100' : 'bg-base-50 border-base-100'">
+              <div class="flex items-center gap-3 flex-1 min-w-0">
+                <span class="text-lg shrink-0">{{ getChecklistIcon(doc) }}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-medium text-dark-700 truncate">{{ doc.name }}</p>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="text-[10px] font-semibold" [style.color]="getChecklistColor(doc)">
+                      {{ getStatusLabel(doc.status) }}
+                    </span>
+                    @if (doc.period) {
+                    <span class="text-[10px] bg-base-100 text-base-500 px-1.5 py-0.5 rounded">📅 {{ doc.period }}</span>
+                    }
+                    <span class="text-[10px] text-base-400">{{ doc.profileName }}</span>
+                  </div>
+                  @if (doc.rejectionReason) {
+                  <p class="text-[10px] text-red-500 mt-1">❌ {{ doc.rejectionReason }}</p>
+                  }
+                  @if (doc.notes && doc.status === 'REQUIRES_REUPLOAD') {
+                  <p class="text-[10px] text-orange-500 mt-1">🔄 {{ doc.notes }}</p>
+                  }
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                @if (doc.fileUrl) {
+                <a [href]="doc.fileUrl" target="_blank" class="btn-sm-tw bg-base-100 text-base-600 hover:bg-base-200 text-xs">
+                  Ver
+                </a>
+                }
+                @if (doc.status === 'UPLOADED' && doc.userDocumentId) {
+                <button class="btn-sm-tw bg-green-100 text-green-700 hover:bg-green-200 text-xs"
+                  (click)="verifyDocument(doc.userDocumentId)">✅</button>
+                <button class="btn-sm-tw bg-red-100 text-red-700 hover:bg-red-200 text-xs"
+                  (click)="rejectDocument(doc.userDocumentId)">❌</button>
+                <button class="btn-sm-tw bg-orange-100 text-orange-700 hover:bg-orange-200 text-xs"
+                  (click)="requestReupload(doc.userDocumentId)">🔄</button>
+                }
+                @if (doc.status === 'VERIFIED' && doc.userDocumentId) {
+                <button class="btn-sm-tw bg-orange-50 text-orange-600 hover:bg-orange-100 text-xs"
+                  (click)="revokeVerification(doc.userDocumentId)"
+                  title="Revocar validación">🔄 Revocar</button>
+                }
+              </div>
+            </div>
+            }
+          </div>
+
+        </div>
+      </div>
+      }
+
+    <!-- MODAL DETALLE DE AUDITORÍA (fuera de cualquier adminTab) -->
+  </main>
+
+  @if (showAuditDetail && selectedAuditLog) {
+  <div class="modal-overlay-tw" (click)="closeAuditDetail()">
+    <div class="modal-content-tw" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-base-100">
+        <h3 class="font-display text-lg font-bold text-dark-500">Detalle del Registro</h3>
+        <button class="btn-icon-tw hover:bg-base-100 text-base-400" (click)="closeAuditDetail()">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-base-500 block mb-1">Fecha</label>
+          <span class="text-sm text-base-800">{{ formatDate(selectedAuditLog.createdAt) }}</span>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-base-500 block mb-1">Usuario</label>
+          <span class="text-sm text-base-800">{{ selectedAuditLog.userEmail || 'Sistema' }}</span>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-base-500 block mb-1">Acción</label>
+          <span class="badge-tw"
+            [class]="selectedAuditLog.action === 'CREATE' ? 'badge-success-tw' : selectedAuditLog.action === 'UPDATE' ? 'badge-info-tw' : 'badge-danger-tw'">{{
+            selectedAuditLog.action }}</span>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-base-500 block mb-1">Entidad</label>
+          <span class="text-sm font-semibold text-dark-500">{{ selectedAuditLog.entity }}</span>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-base-500 block mb-1">ID</label>
+          <span class="text-xs font-mono bg-base-100 px-2 py-1 rounded">{{ selectedAuditLog.entityId || '—' }}</span>
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-base-500 block mb-1">IP</label>
+          <span class="text-xs font-mono bg-base-100 px-2 py-1 rounded">{{ selectedAuditLog.ip || '—' }}</span>
+        </div>
+      </div>
+      <div class="px-6 pb-6 flex justify-end">
+        <button class="btn-secondary-tw" (click)="closeAuditDetail()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  }  
+</div>
+
+<!-- ============================================================ -->
+<!-- CAMBIO 1: Agregar ADMINISTRATIVE_AREA al bloque OBLIGATED_SUBJECT -->
+<!-- ============================================================ -->
+} @else if (currentUserRole === 'OBLIGATED_SUBJECT' || currentUserRole === 'ADMINISTRATIVE_AREA') {
+<div class="min-h-screen bg-gradient-to-br from-base-50 via-primary-50/20 to-base-50">
+  <header class="bg-gradient-to-r from-dark-500 to-dark-600 text-white px-8 py-5 shadow-lg">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        @if (currentUserProfile?.documentUrl) {
+        <img [src]="currentUserProfile.documentUrl" alt="Logo"
+          class="w-12 h-12 rounded-xl bg-white/10 p-1 object-contain">
+        }
+        <div>
+          <!-- CAMBIO 2: Título dinámico según el rol -->
+          <h1 class="font-display text-xl font-bold tracking-tight">
+            {{ currentUserRole === 'ADMINISTRATIVE_AREA' ? 'Panel del Área Administrativa' : 'Panel del Sujeto Obligado'
+            }}
+          </h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="bg-white/10 px-4 py-2 rounded-full text-sm font-medium">{{ currentUserProfile?.fullName }}</span>
+        @if (activePeriodLabel()) {
+          <span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+            📅 {{ activePeriodLabel() }}
+          </span>
+          }
+        <button class="btn-outline-light-tw btn-sm-tw" (click)="userService.logout()">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Salir
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-8 py-6 max-w-7xl mx-auto">
+
+    <!-- TAB: MIS OBLIGACIONES -->
+    @if (obligatedTab() === 'obligations') {
+    <!-- CHECKLIST PERSONAL DE OBLIGACIONES -->
+    <div class="card-tw p-6 animate-fade-in">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-base-100">
+        <h3 class="font-display text-lg font-bold text-dark-500">Mis Documentos</h3>
+        @if (citizenChecklist()) {
+        <div class="flex items-center gap-2">
+          <div class="w-32 h-2 bg-base-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-green-400 to-green-600 rounded-full transition-all duration-500"
+              [style.width.%]="citizenProgress()"></div>
+          </div>
+          <span class="text-xs font-semibold text-base-500">{{ citizenProgress() }}%</span>
+        </div>
+        }
+      </div>
+
+      @if (citizenChecklist()) {
+      <div class="space-y-3">
+        @for (doc of citizenChecklist()?.checklist; track doc.documentTypeId) {
+        <div class="card-tw p-5 flex items-center justify-between hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl" [class]="doc.status === 'VERIFIED' ? 'bg-green-100' :
+                             doc.status === 'UPLOADED' ? 'bg-yellow-100' :
+                             doc.status === 'REJECTED' ? 'bg-danger-100' :
+                             doc.status === 'REQUIRES_REUPLOAD' ? 'bg-orange-100' : 'bg-base-100'">
+              {{ doc.status === 'VERIFIED' ? '✅' :
+              doc.status === 'UPLOADED' ? '⏳' :
+              doc.status === 'REJECTED' ? '❌' :
+              doc.status === 'REQUIRES_REUPLOAD' ? '🔄' : '📄' }}
+            </div>
+            <div>
+              <span class="block text-sm font-semibold text-base-800">{{ doc.name }}</span>
+              <span class="text-xs text-base-400">{{ doc.profileName }} {{ doc.fraction }}</span>
+              @if (doc.isRequired) {
+              <span class="ml-2 text-[10px] font-bold text-danger uppercase">Requerido</span>
+              }
+              @if (doc.description) {
+              <p class="text-xs text-base-400 mt-0.5">{{ doc.description }}</p>
+              }
+              @if (doc.period) {
+              <span class="text-[10px] bg-base-100 text-base-500 px-1.5 py-0.5 rounded mt-1 inline-block">📅 {{
+                doc.period }}</span>
+              }
+              @if (doc.uploadedAt && doc.status !== 'PENDING') {
+              <span class="text-[10px] text-base-400 mt-0.5 block">Subido: {{ doc.uploadedAt | date:'dd/MM/yyyy'
+                }}</span>
+              }
+              @if (doc.rejectionReason) {
+              <p class="text-xs text-danger bg-danger-50 border border-danger-100 rounded px-2 py-1 mt-1">❌ Motivo: {{
+                doc.rejectionReason }}</p>
+              }
+              @if (doc.notes && doc.status === 'REQUIRES_REUPLOAD') {
+              <p class="text-xs text-orange-600 bg-orange-50 border border-orange-100 rounded px-2 py-1 mt-1">🔄
+                Instrucción: {{ doc.notes }}</p>
+              }
+              @if (doc.isExpired) {
+              <span class="text-[10px] font-bold text-orange-600 uppercase block mt-1">⏰ Documento expirado</span>
+              }
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            @if (doc.fileUrl) {
+            <a [href]="doc.fileUrl" target="_blank" class="btn-sm-tw bg-base-100 text-base-600 hover:bg-base-200"
+              title="Ver documento">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </a>
+            }
+            @if (doc.canUpload) {
+              @if (doc.periodicity === 'MENSUAL' && defaultQuarter() && defaultYear()) {
+              <!-- SUBIDA MENSUAL -->
+              <div class="w-full mt-2 p-3 bg-purple-50 border border-purple-200 rounded-lg">
+                <p class="text-xs font-bold text-purple-700 mb-2">
+                  📅 {{ defaultYear() }}-Trimestre {{ defaultQuarter() }}:
+                </p>
+                <div class="space-y-1.5">
+                  @for (month of getQuarterMonths(); track month.period) {
+                  <div class="flex items-center justify-between bg-white px-3 py-2 rounded-md border border-purple-100">
+                    <span class="text-xs text-purple-600 font-medium">{{ month.label }}</span>
+                    <button
+                      class="btn-sm-tw text-[11px] px-2.5 py-1 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors"
+                      (click)="openMonthlyUpload(doc, month.period)">
+                      📤 Subir
+                    </button>
+                  </div>
+                  }
+                </div>
+              </div>
+              } @else {
+              <!-- SUBIDA TRIMESTRAL (comportamiento original) -->
+              <button class="btn-primary-tw btn-sm-tw" (click)="openUploadModal(doc)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                Subir
+              </button>
+              }
+            }
+          </div>
+        </div>
+        }
+      </div>
+      } @else {
+      <div class="text-center py-12">
+        <div class="w-10 h-10 border-4 border-base-200 border-t-primary-500 rounded-full animate-spin mx-auto mb-4">
+        </div>
+        <p class="text-base-400 text-sm">Cargando obligaciones...</p>
+      </div>
+      }
+    </div>
+    }
+    @if (obligatedTab() === 'requests') {
+    <div class="space-y-4">
+      @for (request of obligatedRequests(); track request.id) {
+      <div class="card-tw p-5">
+        <div class="flex items-start justify-between mb-3">
+          <div>
+            <span class="font-mono text-xs text-base-400">{{ request.folio }}</span>
+            <h4 class="font-semibold text-base-800 text-sm mt-1">{{ request.citizen.fullName }}</h4>
+          </div>
+          <span class="badge-tw" [class]="request.status === 'PENDING' ? 'badge-warning-tw' :
+                           request.status === 'ANSWERED' ? 'badge-success-tw' :
+                           request.status === 'ANSWERED_LATE' ? 'badge-info-tw' :
+                           request.status === 'CLARIFICATION_REQUESTED' ? 'badge-primary-tw' :
+                           request.status === 'EXTENDED' ? 'badge-accent-tw' : 'badge-tw bg-base-100 text-base-500'">
+            {{ getStatusLabel(request.status) }}
+          </span>
+        </div>
+
+        <p class="text-sm text-base-600 bg-base-50 p-3 rounded-xl mb-3">{{ request.requestText }}</p>
+
+        @if (request.tags?.length) {
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          @for (tag of request.tags; track tag) {
+          <span
+            class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-50 text-primary-700 border border-primary-100">{{
+            tag }}</span>
+          }
+        </div>
+        }
+
+        <div class="flex items-center gap-4 text-xs text-base-400 mb-3">
+          <span>Creada: {{ formatDate(request.createdAt) }}</span>
+          <span>Límite: {{ (request.extensionDeadline ?? request.responseDeadline) | date:'dd/MM/yyyy' }}</span>
+        </div>
+
+        @if (request.clarificationResponse) {
+        <div class="p-3 bg-green-50 border-l-4 border-green-400 rounded-r-xl mb-3">
+          <h5 class="text-xs font-bold text-green-800 mb-1">Aclaración del ciudadano:</h5>
+          <p class="text-sm text-green-700">{{ request.clarificationResponse }}</p>
+        </div>
+        }
+
+        @if (request.status === 'PENDING' || request.status === 'IN_PROGRESS' || request.status === 'EXTENDED') {
+        <div class="flex gap-2 justify-end pt-3 border-t border-base-100">
+          @if (!request.extensionRequested && request.status !== 'EXTENDED') {
+          <button class="btn-warning-tw btn-sm-tw" (click)="openExtensionModal(request)">Prórroga</button>
+          }
+          <button class="btn-outline-tw btn-sm-tw" (click)="openClarificationModal(request)">Aclaración</button>
+          <button class="btn-primary-tw btn-sm-tw" (click)="openResponseModal(request)">Responder</button>
+        </div>
+        }
+
+        @if (request.extensionRequested) {
+        <div class="p-3 bg-accent-50 border-l-4 border-accent rounded-r-xl mt-3">
+          <span class="text-xs font-bold text-accent-700">Prórroga solicitada (+5 días hábiles)</span>
+          <p class="text-sm text-accent-600">{{ request.extensionJustification }}</p>
+        </div>
+        }
+      </div>
+      } @empty {
+      <div class="card-tw text-center py-16">
+        <span class="text-5xl block mb-4">📭</span>
+        <p class="text-base-500">No has recibido solicitudes de información</p>
+      </div>
+      }
+    </div>
+    }    
+  </main>
+</div>
+} @else if (currentUserRole === 'CITIZEN') {
+<div class="min-h-screen bg-base-50 selection:bg-primary-500 selection:text-white pb-20">
+
+  <header class="relative bg-white border-b border-base-200 overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-primary-500"></div>
+    <div
+      class="absolute -right-10 -top-20 w-64 h-64 bg-primary-50 rounded-full blur-3xl opacity-60 pointer-events-none">
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+      <div class="flex items-center gap-4">
+        <div
+          class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white shadow-glow-primary">
+          <span class="font-display font-bold text-xl">{{ currentUserProfile?.fullName?.charAt(0) }}</span>
+          @if (activePeriodLabel()) {
+            <span class="bg-white/20 px-3 py-1.5 rounded-full text-xs font-bold tracking-wide flex items-center gap-1.5">
+              📅 {{ activePeriodLabel() }}
+            </span>
+            }
+        </div>
+        <div>
+          <h1 class="font-display text-2xl font-bold text-dark-800">Hola, {{ currentUserProfile?.fullName }}</h1>
+          <p class="text-sm text-base-500">Bienvenido a tu Portal de Transparencia</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="btn-ghost-tw btn-sm-tw text-base-500 hover:text-danger" (click)="userService.logout()">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          Cerrar Sesión
+        </button>
+        <button class="btn-primary-tw shadow-glow-primary transform hover:-translate-y-0.5 transition-transform"
+          (click)="showNewRequestModal = true">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Nueva Solicitud
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 animate-fade-in">
+
+    <div class="flex items-center gap-3 mb-8">
+      <h2 class="font-display text-xl font-bold text-dark-700">Mis Solicitudes</h2>
+      <span class="bg-base-200 text-base-600 px-2 py-0.5 rounded-full text-xs font-bold">{{ citizenRequests().length
+        }}</span>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6">
+
+      @for (request of citizenRequests(); track request.id) {
+      <div
+        class="group card-tw bg-white border border-base-100 hover:border-primary-200 hover:shadow-lg transition-all duration-300 overflow-hidden relative">
+
+        <div class="absolute left-0 top-0 bottom-0 w-1.5 transition-colors duration-300" [class]="request.status === 'ANSWERED' ? 'bg-success' :
+                          request.status === 'CLARIFICATION_REQUESTED' ? 'bg-info' :
+                          request.status === 'EXPIRED' ? 'bg-danger' :
+                          'bg-warning'">
+        </div>
+
+        <div class="p-6 pl-8">
+          <div class="flex flex-col sm:flex-row justify-between items-start gap-4 mb-4">
+            <div>
+              <div class="flex items-center gap-3 mb-1">
+                <span
+                  class="font-mono text-xs font-bold text-base-400 tracking-wider bg-base-50 px-2 py-1 rounded border border-base-100">
+                  {{ request.folio }}
+                </span>
+                <span class="text-xs text-base-400">Creada {{ formatDate(request.createdAt) }}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-dark-800 group-hover:text-primary-700 transition-colors">
+                {{ request.obligatedSubject.fullName }}
+              </h3>
+            </div>
+
+            <span class="badge-tw px-3 py-1 text-xs font-bold uppercase tracking-wide shadow-sm" [class]="request.status === 'PENDING' ? 'bg-warning-50 text-warning-700 border-warning-100' :
+                          request.status === 'ANSWERED' ? 'bg-success-50 text-success-700 border-success-100' :
+                          request.status === 'ANSWERED_LATE' ? 'bg-success-50 text-success-700 border-success-100' :
+                          request.status === 'CLARIFICATION_REQUESTED' ? 'bg-info-50 text-info-700 border-info-100 animate-pulse-soft' : 
+                          request.status === 'EXTENDED' ? 'bg-accent-50 text-accent-700 border-accent-100' : 
+                          'bg-base-100 text-base-500'">
+              {{ request.status === 'PENDING' ? 'Pendiente' :
+              request.status === 'IN_PROGRESS' ? 'En Proceso' :
+              request.status === 'CLARIFICATION_REQUESTED' ? 'Requiere tu atención' :
+              request.status === 'EXTENDED' ? 'Prórroga' :
+              request.status === 'ANSWERED' ? 'Respuesta Disponible' :
+              request.status === 'ANSWERED_LATE' ? 'Respuesta Disponible' :
+              request.status === 'EXPIRED' ? 'Vencida' :
+              request.status }}
+            </span>
+          </div>
+
+          <div class="bg-base-50/50 p-4 rounded-xl border border-base-100 mb-5">
+            <p class="text-sm text-dark-600 leading-relaxed font-medium line-clamp-3">
+              "{{ request.requestText }}"
+            </p>
+          </div>
+
+          @if (request.tags?.length) {
+          <div class="flex flex-wrap gap-2 mb-4">
+            @for (tag of request.tags; track tag) {
+            <span
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-100">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z" />
+              </svg>
+              {{ tag }}
+            </span>
+            }
+          </div>
+          }
+
+          <div class="flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-base-100 pt-4">
+
+            <div class="flex items-center gap-4 text-xs">
+              <div class="flex items-center gap-1.5 text-base-500" title="Fecha límite">
+                <svg class="w-4 h-4 text-base-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Límite: <span class="font-semibold text-dark-700">{{ (request.extensionDeadline ??
+                    request.responseDeadline) | date:'dd/MM/yyyy' }}</span></span>
+              </div>
+
+              @if (request.extensionRequested) {
+              <span class="flex items-center gap-1 text-accent-600 font-bold bg-accent-50 px-2 py-0.5 rounded-full">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Prórroga activa (+5 días)
+              </span>
+              }
+            </div>
+
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+
+              @if (request.status === 'CLARIFICATION_REQUESTED') {
+              <div class="flex-1 sm:flex-none flex items-center gap-3 w-full">
+                <p class="text-xs text-info-600 font-bold hidden sm:block">El sujeto obligado tiene dudas</p>
+                <button class="btn-primary-tw btn-sm-tw w-full sm:w-auto shadow-glow-primary animate-pulse-soft"
+                  (click)="openCitizenClarificationModal(request)">
+                  Responder Aclaración
+                </button>
+              </div>
+              }
+
+              @if (request.status === 'ANSWERED' || request.status === 'ANSWERED_LATE') {
+              <div class="w-full bg-success-50/50 p-3 rounded-lg border border-success-100 flex flex-col gap-2">
+                <p class="text-sm text-dark-700 font-medium">
+                  <span class="font-bold text-success-700">Respuesta:</span> {{ request.responseText }}
+                </p>
+                @if (request.responseFileUrl) {
+                <a [href]="request.responseFileUrl" target="_blank"
+                  class="btn-outline-tw btn-sm-tw bg-white text-success-700 border-success-200 hover:bg-success-50 hover:border-success-300 w-full justify-center">
+                  <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Descargar Documento Adjunto
+                </a>
+                }
+              </div>
+              }
+
+              @if (request.clarificationText) {
+              <div class="p-3 bg-info-50 border-l-4 border-info-400 rounded-r-xl mt-3">
+                <h5 class="text-xs font-bold text-info-800 mb-1">🤔 Aclaración solicitada:</h5>
+                <p class="text-sm text-info-700">{{ request.clarificationText }}</p>
+              </div>
+              }
+              @if (request.clarificationResponse) {
+              <div class="p-3 bg-green-50 border-l-4 border-green-400 rounded-r-xl mt-2">
+                <h5 class="text-xs font-bold text-green-800 mb-1">✅ Respuesta del ciudadano:</h5>
+                <p class="text-sm text-green-700">{{ request.clarificationResponse }}</p>
+              </div>
+              }
+            </div>
+          </div>
+
+          @if (request.status === 'CLARIFICATION_REQUESTED' && request.clarificationText) {
+          <div class="mt-4 p-3 bg-info-50 border border-info-100 rounded-lg flex items-start gap-3">
+            <span class="text-xl">🤔</span>
+            <div>
+              <p class="text-xs font-bold text-info-800 mb-1">Pregunta del Sujeto Obligado:</p>
+              <p class="text-sm text-info-700 italic">"{{ request.clarificationText }}"</p>
+            </div>
+          </div>
+          }
+
+        </div>
+      </div>
+      } @empty {
+      <div class="col-span-1 text-center py-20 px-6 bg-white rounded-3xl border border-base-200 border-dashed">
+        <div class="w-24 h-24 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-6">
+          <svg class="w-12 h-12 text-primary-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-dark-700 mb-2">Aún no tienes solicitudes</h3>
+        <p class="text-base-400 max-w-md mx-auto mb-8">Ejerce tu derecho al acceso a la información pública. Crea tu
+          primera solicitud de manera sencilla y segura.</p>
+        <button class="btn-primary-tw px-8 py-3 text-base shadow-glow-primary hover:scale-105 transition-transform"
+          (click)="showNewRequestModal = true">
+          Crear mi primera solicitud
+        </button>
+      </div>
+      }
+    </div>
+  </main>
+
+  @if (showNewRequestModal) {
+  <div class="modal-overlay-tw" (click)="showNewRequestModal = false">
+    <div class="modal-content-tw max-w-lg transform scale-100 transition-all" (click)="$event.stopPropagation()">
+
+      <div class="flex items-center justify-between px-6 py-5 border-b border-base-100 bg-base-50/50">
+        <div>
+          <h3 class="font-display text-xl font-bold text-dark-800">Nueva Solicitud</h3>
+          <p class="text-xs text-base-500 mt-0.5">Ley de Transparencia Art. 122</p>
+        </div>
+        <button class="btn-icon-tw hover:bg-base-200 text-base-400 transition-colors"
+          (click)="showNewRequestModal = false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <form [formGroup]="newRequestForm" (ngSubmit)="submitNewRequest()">
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-dark-500 uppercase tracking-wider mb-2">Dirigido a</label>
+
+            @if (obligatedSubjects().length > 0) {
+            <div class="flex items-center gap-3 p-3 bg-base-50 border border-base-200 rounded-xl text-dark-700">
+              <div
+                class="w-8 h-8 rounded-lg bg-white border border-base-200 flex items-center justify-center text-lg shadow-sm">
+                🏛️
+              </div>
+              <span class="font-semibold text-sm">{{ obligatedSubjects()[0].fullName }}</span>
+              <input type="hidden" formControlName="obligatedSubjectId">
+            </div>
+            } @else {
+            <div class="animate-pulse h-12 bg-base-100 rounded-xl w-full"></div>
+            }
+          </div>
+
+          <div class="mb-6">
+            <label class="block text-xs font-bold text-dark-500 uppercase tracking-wider mb-2">Detalle de la
+              Solicitud</label>
+            <textarea formControlName="requestText"
+              placeholder="Describe claramente la información que necesitas. Sé específico con fechas, nombres o tipos de documentos..."
+              class="input-tw min-h-[120px] text-sm leading-relaxed"
+              [class.input-error-tw]="newRequestForm.get('requestText')?.invalid && newRequestForm.get('requestText')?.touched"></textarea>
+
+            @if (newRequestForm.get('requestText')?.invalid && newRequestForm.get('requestText')?.touched) {
+            <small class="text-danger-500 text-xs mt-1 block font-medium flex items-center gap-1">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Mínimo 20 caracteres
+            </small>
+            }
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button type="button" class="btn-ghost-tw flex-1" (click)="showNewRequestModal = false">Cancelar</button>
+            <button type="submit" class="btn-primary-tw flex-1 py-3 text-base shadow-glow-primary"
+              [disabled]="newRequestForm.invalid || isSubmittingRequest">
+              @if (isSubmittingRequest) {
+              <span class="flex items-center justify-center gap-2">
+                <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                  </path>
+                </svg>
+                Enviando...
+              </span>
+              } @else {
+              Enviar Solicitud
+              }
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (showCitizenClarificationModal && selectedRequest) {
+  <div class="modal-overlay-tw" (click)="showCitizenClarificationModal = false">
+    <div class="modal-content-tw max-w-lg" (click)="$event.stopPropagation()">
+      <div class="bg-info-50 px-6 py-5 border-b border-info-100 flex items-center gap-3">
+        <div class="bg-white p-2 rounded-full shadow-sm text-info-500">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold text-dark-800">Responder Aclaración</h3>
+          <p class="text-xs text-info-700">Folio: {{ selectedRequest.folio }}</p>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="bg-white p-4 rounded-xl border border-base-200 shadow-sm mb-6">
+          <p class="text-xs font-bold text-dark-400 uppercase mb-1">Lo que pidió el sujeto obligado:</p>
+          <p class="text-sm text-dark-700 italic">"{{ selectedRequest.clarificationText }}"</p>
+        </div>
+
+        <form [formGroup]="citizenClarificationForm" (ngSubmit)="submitCitizenClarification()">
+          <div class="mb-5">
+            <label class="block text-xs font-bold text-dark-500 uppercase tracking-wider mb-2">Tu Respuesta</label>
+            <textarea formControlName="clarificationResponse" placeholder="Proporciona los detalles solicitados..."
+              class="input-tw min-h-[100px]"
+              [class.input-error-tw]="citizenClarificationForm.get('clarificationResponse')?.invalid && citizenClarificationForm.get('clarificationResponse')?.touched"></textarea>
+          </div>
+          <button type="submit" class="btn-primary-tw w-full py-3"
+            [disabled]="citizenClarificationForm.invalid || isSubmittingCitizenClarification">
+            @if (isSubmittingCitizenClarification) { Enviando... } @else { Enviar Respuesta }
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  }
+
+</div>
+}
+
+@if (showClarificationModal && selectedRequest) {
+<div class="modal-overlay-tw" (click)="showClarificationModal = false">
+  <div class="modal-content-tw max-w-lg" (click)="$event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-base-100">
+      <h3 class="font-display text-lg font-bold text-dark-500">Solicitar Aclaración</h3>
+      <button class="btn-icon-tw hover:bg-base-100 text-base-400" (click)="showClarificationModal = false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="p-6">
+      <p class="text-sm mb-4"><span class="font-semibold">Folio:</span> {{ selectedRequest.folio }}</p>
+      <form [formGroup]="clarificationForm" (ngSubmit)="submitClarification()">
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-base-600 mb-1.5">¿Qué necesitas aclarar? *</label>
+          <textarea formControlName="clarificationText" placeholder="Explica qué información adicional necesitas..."
+            class="input-tw" rows="4"
+            [class.input-error-tw]="clarificationForm.get('clarificationText')?.invalid && clarificationForm.get('clarificationText')?.touched"></textarea>
+          @if (clarificationForm.get('clarificationText')?.invalid &&
+          clarificationForm.get('clarificationText')?.touched) {
+          <small class="text-danger text-xs mt-1 block">Mínimo 20 caracteres</small>
+          }
+          <small class="text-base-400 text-xs mt-1 block">El ciudadano tendrá 3 días hábiles para responder</small>
+        </div>
+        <button type="submit" class="btn-primary-tw w-full" [disabled]="clarificationForm.invalid">Enviar Solicitud de
+          Aclaración</button>
+      </form>
+    </div>
+  </div>
+</div>
+}
+
+@if (showExtensionModal && selectedRequest) {
+<div class="modal-overlay-tw" (click)="showExtensionModal = false">
+  <div class="modal-content-tw max-w-lg" (click)="$event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-base-100">
+      <h3 class="font-display text-lg font-bold text-dark-500">Solicitar Prórroga (+5 días hábiles)</h3>
+      <button class="btn-icon-tw hover:bg-base-100 text-base-400" (click)="showExtensionModal = false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="p-6">
+      <p class="text-sm mb-4"><span class="font-semibold">Folio:</span> {{ selectedRequest.folio }}</p>
+      <form [formGroup]="extensionForm" (ngSubmit)="submitExtension()">
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-base-600 mb-1.5">Justificación *</label>
+          <textarea formControlName="justification" placeholder="Explica por qué necesitas más tiempo..."
+            class="input-tw" rows="4"
+            [class.input-error-tw]="extensionForm.get('justification')?.invalid && extensionForm.get('justification')?.touched"></textarea>
+          @if (extensionForm.get('justification')?.invalid && extensionForm.get('justification')?.touched) {
+          <small class="text-danger text-xs mt-1 block">Mínimo 20 caracteres</small>
+          }
+        </div>
+        <button type="submit" class="btn-warning-tw w-full" [disabled]="extensionForm.invalid || isSubmittingExtension">
+          @if (isSubmittingExtension) { Enviando... } @else { Solicitar Prórroga }
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+}
+
+@if (showResponseModal && selectedRequest) {
+<div class="modal-overlay-tw" (click)="showResponseModal = false">
+  <div class="modal-content-tw max-w-2xl" (click)="$event.stopPropagation()">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-base-100">
+      <h3 class="font-display text-lg font-bold text-dark-500">Responder Solicitud</h3>
+      <button class="btn-icon-tw hover:bg-base-100 text-base-400" (click)="showResponseModal = false">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-2 gap-2 text-sm mb-4">
+        <p><span class="font-semibold">Folio:</span> {{ selectedRequest.folio }}</p>
+        <p><span class="font-semibold">Solicitante:</span> {{ selectedRequest.citizen.fullName }}</p>
+      </div>
+      <div class="p-4 bg-base-50 rounded-xl mb-4">
+        <h4 class="text-xs font-bold text-base-500 uppercase mb-2">Solicitud</h4>
+        <p class="text-sm text-base-700">{{ selectedRequest.requestText }}</p>
+      </div>
+      <form [formGroup]="responseForm" (ngSubmit)="submitResponse()">
+        <div class="mb-4">
+          <label class="block text-xs font-semibold text-base-600 mb-1.5">Respuesta *</label>
+          <textarea formControlName="responseText" placeholder="Proporciona la información solicitada..."
+            class="input-tw" rows="6"
+            [class.input-error-tw]="responseForm.get('responseText')?.invalid && responseForm.get('responseText')?.touched"></textarea>
+          @if (responseForm.get('responseText')?.invalid && responseForm.get('responseText')?.touched) {
+          <small class="text-danger text-xs mt-1 block">Mínimo 20 caracteres</small>
+          }
+        </div>
+        <div class="mb-5">
+          <label class="block text-xs font-semibold text-base-600 mb-1.5">Archivo adjunto (opcional)</label>
+          <input type="file" (change)="onResponseFileSelected($event)" class="input-tw text-sm">
+        </div>
+        <button type="submit" class="btn-primary-tw w-full" [disabled]="responseForm.invalid || isSubmittingResponse">
+          @if (isSubmittingResponse) { Enviando... } @else { Enviar Respuesta }
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,292 @@
+/* Tailwind Core */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ========================================
+   BASE LAYER
+   ======================================== */
+@layer base {
+  body {
+    @apply font-sans text-base-900 antialiased;
+    background: linear-gradient(145deg, #F8F7FC 0%, #EEEDF5 50%, #F0EFF7 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-primary-900;
+  }
+
+  /* Focus visible global */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-400 ring-offset-2 rounded-lg;
+  }
+}
+
+/* ========================================
+   COMPONENT LAYER
+   ======================================== */
+@layer components {
+  /* --- Buttons --- */
+  .btn-primary-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 
+           bg-gradient-to-br from-primary-500 to-primary-700 text-white 
+           font-semibold rounded-xl text-sm
+           shadow-glow-primary
+           transition-all duration-200 ease-out
+           hover:shadow-lg hover:-translate-y-0.5 hover:from-primary-400 hover:to-primary-600
+           active:translate-y-0 active:shadow-md
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+  }
+
+  .btn-secondary-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-base-100 text-base-700 border border-base-200
+           font-semibold rounded-xl text-sm
+           transition-all duration-200 ease-out
+           hover:bg-base-200 hover:-translate-y-0.5 hover:shadow-md
+           active:translate-y-0;
+  }
+
+  .btn-danger-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-gradient-to-br from-danger-400 to-danger-600 text-white
+           font-semibold rounded-xl text-sm shadow-glow-danger
+           transition-all duration-200 ease-out
+           hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-accent-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-gradient-to-br from-accent-400 to-accent-600 text-white
+           font-semibold rounded-xl text-sm shadow-glow-accent
+           transition-all duration-200 ease-out
+           hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-success-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-gradient-to-br from-green-500 to-green-700 text-white
+           font-semibold rounded-xl text-sm
+           transition-all duration-200 ease-out
+           hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-warning-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-gradient-to-br from-yellow-400 to-yellow-600 text-base-900
+           font-semibold rounded-xl text-sm
+           transition-all duration-200 ease-out
+           hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-ghost-tw {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2
+           bg-transparent text-base-500 
+           font-medium rounded-xl text-sm
+           transition-all duration-200
+           hover:bg-base-100 hover:text-base-700;
+  }
+
+  .btn-outline-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-transparent border-2 border-primary-500 text-primary-500
+           font-semibold rounded-xl text-sm
+           transition-all duration-200
+           hover:bg-primary-500 hover:text-white hover:-translate-y-0.5;
+  }
+
+  .btn-outline-light-tw {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           bg-transparent border-2 border-white/40 text-white
+           font-semibold rounded-xl text-sm
+           transition-all duration-200
+           hover:bg-white/10 hover:border-white/70 hover:-translate-y-0.5;
+  }
+
+  .btn-sm-tw {
+    @apply px-3 py-1.5 text-xs rounded-lg;
+  }
+
+  .btn-icon-tw {
+    @apply w-9 h-9 p-0 rounded-xl bg-transparent border-0 cursor-pointer
+           transition-all duration-200 text-base flex items-center justify-center
+           hover:scale-110;
+  }
+
+  /* --- Cards --- */
+  .card-tw {
+    @apply bg-white/90 backdrop-blur-sm rounded-2xl border border-white/60
+           shadow-glass transition-shadow duration-300
+           hover:shadow-glass-lg;
+  }
+
+  .card-dark-tw {
+    @apply bg-gradient-to-br from-dark-500 to-dark-600 backdrop-blur-sm 
+           rounded-2xl text-white shadow-glass-lg;
+  }
+
+  /* --- Form Inputs --- */
+  .input-tw {
+    @apply w-full px-4 py-3 bg-white border-2 border-base-200 rounded-xl
+           text-sm text-base-900 placeholder-base-400
+           transition-all duration-200
+           focus:outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100
+           disabled:bg-base-50 disabled:cursor-not-allowed;
+  }
+
+  .input-error-tw {
+    @apply border-danger-400 focus:border-danger-500 focus:ring-danger-100;
+  }
+
+  /* --- Badges --- */
+  .badge-tw {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-primary-tw {
+    @apply bg-primary-100 text-primary-700;
+  }
+
+  .badge-success-tw {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .badge-warning-tw {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-danger-tw {
+    @apply bg-danger-100 text-danger-700;
+  }
+
+  .badge-info-tw {
+    @apply bg-blue-100 text-blue-700;
+  }
+
+  .badge-accent-tw {
+    @apply bg-accent-100 text-accent-700;
+  }
+
+  /* --- Tables --- */
+  .table-tw {
+    @apply w-full border-collapse;
+  }
+
+  .table-tw th {
+    @apply px-4 py-3 text-left text-xs font-bold uppercase tracking-wider
+           text-primary-700 bg-primary-50/50 first:rounded-tl-xl last:rounded-tr-xl;
+  }
+
+  .table-tw td {
+    @apply px-4 py-3.5 text-sm text-base-700;
+  }
+
+  .table-tw tbody tr {
+    @apply border-b border-base-100 transition-colors duration-150
+           hover:bg-primary-50/30;
+  }
+
+  .table-tw tbody tr.selected {
+    @apply bg-primary-50/60;
+  }
+
+  /* --- Modals --- */
+  .modal-overlay-tw {
+    @apply fixed inset-0 bg-black/40 backdrop-blur-sm 
+           flex items-center justify-center z-50 p-5
+           animate-fade-in;
+  }
+
+  .modal-content-tw {
+    @apply bg-white rounded-3xl shadow-glass-lg w-full max-w-xl 
+           max-h-[90vh] overflow-y-auto animate-scale-in;
+  }
+
+  /* --- Scrollbar --- */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.base.300') transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.base.300');
+    border-radius: 3px;
+  }
+}
+
+/* ========================================
+   UTILITY LAYER
+   ======================================== */
+@layer utilities {
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-dark {
+    @apply bg-gradient-to-r from-dark-500 to-primary-800 bg-clip-text text-transparent;
+  }
+
+  .glass-subtle {
+    @apply bg-white/70 backdrop-blur-md border border-white/40;
+  }
+}
+
+/* ========================================
+   SWEETALERT2 THEME OVERRIDE
+   ======================================== */
+.swal2-popup {
+  font-family: 'DM Sans', system-ui, sans-serif !important;
+  border-radius: 1.25rem !important;
+}
+
+.swal2-confirm {
+  background: linear-gradient(135deg, #6F36BF, #452179) !important;
+  border-radius: 0.75rem !important;
+  font-weight: 600 !important;
+  padding: 10px 24px !important;
+}
+
+.swal2-cancel {
+  border-radius: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+/* ========================================
+   ANIMATIONS (Custom)
+   ======================================== */
+@keyframes successPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.animate-success-pulse {
+  animation: successPulse 0.5s ease-in-out;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}

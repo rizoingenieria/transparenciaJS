@@ -1,0 +1,149 @@
+services:
+
+  # ==============================
+  # DATABASE
+  # ==============================
+  db:
+    image: pgvector/pgvector:0.8.1-pg18-trixie
+    container_name: muni_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - pg_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - muni_network
+
+  # ==============================
+  # REDIS
+  # ==============================
+  redis:
+    image: redis:7-alpine
+    container_name: muni_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - muni_network
+
+  # ==============================
+  # MINIO
+  # ==============================
+  storage:
+    image: minio/minio:latest
+    container_name: muni_storage
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - storage_data:/data
+    networks:
+      - muni_network
+
+  # ==============================
+  # AI (OLLAMA)
+  # ==============================
+  ollama:
+    image: ollama/ollama:latest
+    container_name: muni_ai
+    restart: unless-stopped
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - muni_network
+
+  # ==============================
+  # BACKEND (NestJS)
+  # ==============================
+  api:
+    image: rizomatico/muni-api:${APP_VERSION:-latest}
+    container_name: muni_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      OLLAMA_HOST: http://ollama:11434
+      RECAPTCHA_SECRET_KEY: ${RECAPTCHA_SECRET_KEY}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_NAME: ${ADMIN_NAME}
+      MINIO_ENDPOINT: http://storage:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      storage:
+        condition: service_started
+    networks:
+      - muni_network
+
+  # ==============================
+  # FRONTEND
+  # ==============================
+  web:
+    image: rizomatico/muni-web:${APP_VERSION:-latest}
+    container_name: muni_web
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - muni_network
+
+  # ==============================
+  # REVERSE PROXY
+  # ==============================
+  caddy:
+    image: caddy:2
+    container_name: muni_caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - api
+    networks:
+      - muni_network
+
+# ==============================
+# VOLUMES
+# ==============================
+volumes:
+  pg_data:
+  storage_data:
+  redis_data:
+  ollama_data:
+  caddy_data:
+  caddy_config:
+
+# ==============================
+# NETWORK
+# ==============================
+networks:
+  muni_network:
+    driver: bridge

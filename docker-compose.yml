@@ -1,0 +1,91 @@
+services:
+  # --- 1. BASE DE DATOS (PostGIS) ---
+  db:
+    image: pgvector/pgvector:0.8.1-pg18-trixie
+    container_name: muni_db
+    restart: always
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      # ✅ CORRECCIÓN: Apuntamos a la raíz para capturar /18/docker
+      - pg_data:/var/lib/postgresql
+
+  # --- 2. BACKEND (NestJS) ---
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: muni_api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT}:3000"
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      OLLAMA_HOST: http://ollama:11434
+      MINIO_ENDPOINT: http://storage:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    depends_on:
+      - db
+      - redis
+
+  # --- 3. FRONTEND (Angular + Nginx) ---
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: muni_web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT}:80"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - api
+
+  # --- 4. CACHÉ (Redis) ---
+  redis:
+    image: redis:7-alpine
+    container_name: muni_redis
+    ports:
+      - "6379:6379"
+
+  # --- 5. OBJECT STORAGE (MinIO) ---
+  storage:
+    image: minio/minio:latest
+    container_name: muni-storage
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":9001"
+    volumes:
+      - storage_data:/data
+
+# --- 6. INTELIGENCIA ARTIFICIAL LOCAL (Ollama) ---
+  ollama:
+    image: ollama/ollama:latest
+    container_name: muni_ai
+    restart: always
+    ports:
+      - "11434:11434" # Acceso desde Windows: http://localhost:11434
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  pg_data:
+  storage_data:
+  ollama_data:

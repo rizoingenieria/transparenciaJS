@@ -1,0 +1,273 @@
+// 1. Configuración del Cliente
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+// 2. Conexión a Base de Datos
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  extensions = [pgvector(map: "vector")]
+}
+
+// 3. ENUMS
+enum UserRole {
+  CITIZEN
+  OBLIGATED_SUBJECT
+  ADMINISTRATIVE_AREA
+  OFFICIAL
+  ADMIN
+}
+
+enum Periodicity {
+  TRIMESTRAL
+  MENSUAL
+  ANUAL
+}
+
+enum DocumentStatus {
+  PENDING
+  UPLOADED
+  VERIFIED
+  REJECTED
+  REQUIRES_REUPLOAD
+}
+
+// 4. MODELOS
+
+model User {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  email     String   @unique
+  password  String
+  fullName  String
+  role      UserRole @default(CITIZEN)
+  isActive  Boolean  @default(true)
+
+  // Solicitudes de información
+  citizenRequests      InformationRequest[] @relation("CitizenRequests")
+  obligatedRequests    InformationRequest[] @relation("ObligatedRequests")
+  responsedRequests    InformationRequest[] @relation("ResponsedBy")
+
+  documentUrl String?
+
+  // CAMBIADO: de uno-a-muchos a muchos-a-muchos
+  profiles      UserProfile[]
+  userDocuments UserDocument[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+// NUEVA: Tabla intermedia para muchos-a-muchos
+model UserProfile {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  profileId String   @db.Uuid
+  profile   Profile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  
+  assignedAt DateTime @default(now())
+
+  @@unique([userId, profileId])
+  @@map("user_profiles")
+}
+
+model Profile {
+  id          String  @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name        String
+  description String?
+  isActive    Boolean @default(true)
+  tags        String[] @default([])
+
+  // Herencia
+  parentId String?   @db.Uuid
+  parent   Profile?  @relation("ProfileInheritance", fields: [parentId], references: [id])
+  children Profile[] @relation("ProfileInheritance")
+
+  documentTypes         DocumentType[]
+  documentTypeOverrides DocumentTypeOverride[]
+  users                 UserProfile[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([parentId, name])
+  @@map("profiles")
+}
+
+model DocumentType {
+  id             String  @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  name           String
+  description    String?
+  isRequired     Boolean @default(true)
+  order          Int     @default(0)
+  hasExpiration  Boolean @default(false)
+  expirationDays Int?
+  isPublic       Boolean @default(true)
+  periodicity    Periodicity @default(TRIMESTRAL)
+  tags           String[] @default([])
+
+  profileId String  @db.Uuid
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  userDocuments UserDocument[]
+  overrides     DocumentTypeOverride[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("document_types")
+}
+
+model DocumentTypeOverride {
+  id         String  @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  isRequired Boolean
+
+  profileId      String       @db.Uuid
+  profile        Profile      @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  documentTypeId String       @db.Uuid
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, documentTypeId])
+  @@map("document_type_overrides")
+}
+
+model UserDocument {
+  id              String         @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  fileUrl         String
+  status          DocumentStatus @default(UPLOADED)
+  notes           String?
+  uploadedAt      DateTime       @default(now())
+  rejectionReason String?
+  verifiedAt      DateTime?
+  period          String?
+
+  userId         String @db.Uuid
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  documentTypeId String       @db.Uuid
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, documentTypeId, period])
+  @@map("user_documents")
+}
+
+model AuditLog {
+  id        String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  action    String   // CREATE, UPDATE, DELETE
+  entity    String   // User, Profile, UserDocument, etc.
+  entityId  String?  @db.Uuid
+  userId    String?  @db.Uuid
+  userEmail String?
+  oldValue  Json?
+  newValue  Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, createdAt])
+  @@index([userId, createdAt])
+  @@map("audit_logs")
+}
+
+// ==========================================
+// SOLICITUDES DE INFORMACIÓN (Ley 250)
+// ==========================================
+
+model InformationRequest {
+  id                    String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  folio                 String   @unique // Formato: SOL-2026-00001
+  
+  // Relaciones (CORREGIDO: agregado @db.Uuid)
+  citizenId             String   @db.Uuid
+  citizen               User     @relation("CitizenRequests", fields: [citizenId], references: [id], onDelete: Cascade)
+  
+  obligatedSubjectId    String   @db.Uuid
+  obligatedSubject      User     @relation("ObligatedRequests", fields: [obligatedSubjectId], references: [id], onDelete: Cascade)
+  
+  // Contenido de la solicitud
+  requestText           String   @db.Text
+  tags                  String[] @default([])
+  
+  // Estado y tiempos
+  status                RequestStatus @default(PENDING)
+  createdAt             DateTime @default(now())
+  responseDeadline      DateTime // Calculado según plazo configurado
+  
+  // Prórroga (Artículo 143)
+  extensionRequested    Boolean  @default(false)
+  extensionJustification String? @db.Text
+  extensionDeadline     DateTime?
+  
+  // Aclaración (3 días)
+  clarificationRequested Boolean  @default(false)
+  clarificationText      String?  @db.Text
+  clarificationResponse  String?  @map("clarification_response")
+  clarificationDeadline  DateTime?
+  
+  // Respuesta
+  responseText          String?  @db.Text
+  responseFileUrl       String?
+  answeredAt            DateTime?
+  answeredBy            String?  @db.Uuid
+  answeredByUser        User?    @relation("ResponsedBy", fields: [answeredBy], references: [id])
+  
+  updatedAt             DateTime @updatedAt
+
+  @@map("information_requests")
+}
+
+enum RequestStatus {
+  PENDING                // Pendiente de atención
+  IN_PROGRESS            // En proceso de atención
+  CLARIFICATION_REQUESTED // Se pidió aclaración (3 días hábiles)
+  EXTENDED               // Prórroga aprobada (+5 días hábiles)
+  ANSWERED               // Respondida en tiempo
+  ANSWERED_LATE          // Respondida fuera de tiempo (RESPONDIDA_FDT)
+  EXPIRED                // Vencida sin respuesta
+}
+
+// ==========================================
+// CONFIGURACIÓN DEL SISTEMA (Plazos Ley 250)
+// ==========================================
+
+model SystemSetting {
+  id          String   @id @default(dbgenerated("uuidv7()")) @db.Uuid
+  key         String   @unique
+  value       String
+  description String?
+  updatedAt   DateTime @updatedAt
+  
+  @@map("system_settings")
+}
+
+
+model TransparencyRecord {
+  id          String   @id @default(dbgenerated("uuidv7()"))
+  title       String
+  content     String   @db.Text
+  fractionId  String
+  period      String?
+  // Almacenamos el significado, no solo las palabras
+  embedding   Unsupported("vector(768)")? 
+  // Metadatos para el link de descarga directa de MinIO
+  storagePath String   
+  
+  createdAt   DateTime @default(now())
+}
+
+model ChatAudit {
+  id        String   @id @default(uuid())
+  query     String
+  response  String
+  useful    Boolean? // Feedback del ciudadano para re-entrenar el modelo
+}

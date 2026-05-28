@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@prisma/config": "^7.3.0"
+  }
+}

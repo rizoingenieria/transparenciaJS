@@ -1,0 +1,29 @@
+# --- DEPENDENCIAS (Nunca subir) ---
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# --- COMPILADOS (Se generan solos) ---
+dist/
+build/
+.angular/
+
+# --- MEDIO AMBIENTE Y SECRETOS (¡PELIGRO!) ---
+.env
+.env.local
+.env.*.local
+
+# --- ARCHIVOS DE SISTEMA (Basura del OS) ---
+.DS_Store
+Thumbs.db
+
+# --- DOCKER VOLUMENES (Datos reales de BD y Archivos) ---
+# Ignoramos las carpetas donde Docker guarda los datos
+postgres_data/
+minio_data/
+.docker/
+
+# --- IDEs (Configuraciones de tu editor) ---
+.vscode/
+.idea/
+*.swp
